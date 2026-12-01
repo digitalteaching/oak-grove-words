@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  Oak Grove Words · Klasse 8d · Unit 2 · Hausaufgabe/Wiederholung nach DS 1 (Lesson 3)
+  Stationen:
+    1 Word match      – EN ↔ DE antippen, 3 Runden à 6 (Safety & guns / Too much choice! / The four clubs), zufällige Auswahl
+    2 What's the word? – engl. Erklärung + eigener Kontextsatz → Wort tippen (Normalisierung: Groß/klein, ’/', Leerzeichen,
+                         Schlusspunkt, Akzente, optional "to/a/the"); Hilfe „Show letters“ = Buchstabenkacheln
+    3 The story in short – EIGENE Zusammenfassung von „Too much choice!“ in 3 Teilen mit Lücken + Wortbank (antippen)
+    4 Who says it?    – paraphrasierte Aussagen → Kelsey / Luisa / Susan / Leila / Jordan / Debate Club
+    5 Debate phrases  – Redemittel sortieren (presenting / agreeing / disagreeing politely), dann „Choose a good reaction“
+    6 Club finder     – Kurztext „I would join … because …“, Satzanfänge, Wörter, Checkliste, Kopierknopf; KEINE automatische Bewertung
+  Punkte: nur für Antworten im ersten Versuch; falsche Aufgaben kommen am Ende der Station noch einmal (ohne Punkte).
+  Sterne: ≥ 90 % = 3, ≥ 65 % = 2, sonst 1. Für jede fertige Station ein Sticker.
+  Kein Buchtext (öffentlicher Link): nur Vokabeln, eigene Sätze, eigene Zusammenfassung.
+  Direktlinks: #station=1 … #station=6 · #station=5&part=2 (Reaktionen) · #final · #words · Selbsttest: #selftest
+  Speicherung nur lokal auf dem Gerät (localStorage, Präfix „ogwords:“).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0E2133">
+<title>Oak Grove Words – Vocabulary &amp; Debate Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0E2133; --sea2:#15304A; --paper:#F6F0E4; --paper2:#E9DEC9; --card:#FFFDF8; --line:#DCCFB8;
+  --ink:#1E2430; --ink2:#5A6372; --amber:#EBA33E; --amber2:#A9640E; --gold:#E2A93B;
+  --ok:#3F8A69; --okbg:#E3F3EA; --okink:#1F5A3F; --bad:#C24555; --badbg:#FBE7EA; --badink:#7E2433; --blue:#3C7DBF;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background-color:var(--paper);background-image:radial-gradient(rgba(14,33,51,.06) 1.2px,transparent 1.4px);background-size:24px 24px;color:var(--ink);font-family:var(--sans);font-size:clamp(16px,.8vw + .6vh + 6px,20px);line-height:1.4;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;-webkit-touch-callout:none}
+button:disabled{cursor:default}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.12}
+p{margin:0}
+.de{font-style:italic;color:var(--ink2)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:var(--sea);color:#fff;box-shadow:0 8px 20px -14px rgba(0,0,0,.7)}
+.logo{width:40px;height:40px;flex:none}
+.ttl{flex:1;min-width:0}
+.ttl small{display:block;font-size:.58em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.ttl b{display:block;font-family:var(--display);font-weight:600;font-size:1.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;font-weight:700;font-size:.85em;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tb:active{background:rgba(255,255,255,.2)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(235,163,62,.16);color:var(--amber);font-weight:700;white-space:nowrap}
+.pill small{opacity:.75;font-weight:400}
+.pill.bump{animation:bump .6s}
+
+#app{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 28px}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:18px;align-items:stretch;margin-bottom:16px}
+.hello{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:6px 4px}
+.eyebrow{font-size:.68em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber2)}
+.hello h1{font-size:clamp(34px,4.6vw,56px);font-weight:800;letter-spacing:-.01em}
+.hello h1 em{font-style:italic;font-weight:600;color:var(--amber2)}
+.lead{font-size:1.02em;max-width:34em}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.how span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.76em;font-weight:700;color:var(--ink2)}
+.locker{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:12px 16px 18px;color:#fff;background:linear-gradient(180deg,#31557C 0%,#264666 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.08),inset 0 -6px 0 rgba(0,0,0,.12),0 16px 30px -20px rgba(14,33,51,.9)}
+.locker .vents{display:flex;flex-direction:column;gap:4px;align-items:center;margin-bottom:8px}
+.locker .vents i{display:block;width:46%;height:4px;border-radius:3px;background:rgba(0,0,0,.25);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.locker .handle{position:absolute;right:10px;top:50%;width:8px;height:46px;margin-top:-23px;border-radius:5px;background:linear-gradient(90deg,#9FB3C8,#D9E3EC);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.locker .lf{margin-top:auto;padding-top:14px;text-align:center;font-size:.74em;color:rgba(255,255,255,.78)}
+.locker .lh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 14px 10px 2px}
+.locker .lh b{font-family:var(--display);font-weight:600;font-size:1.05em}
+.locker .lh span{font-weight:700;color:var(--amber);font-size:.9em}
+.stk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;justify-items:center;margin-right:12px}
+.stk{position:relative;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;flex:none}
+.stk.on{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 55%),var(--c);border:4px solid #fff;box-shadow:0 5px 10px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
+.stk.on .em{font-size:34px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+.stk .lb{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.stk.off{border:3px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.5);font-family:var(--display);font-size:28px;font-weight:800}
+.stk.fresh{animation:slap .8s cubic-bezier(.2,1.5,.4,1) both}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stn{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-height:124px;box-shadow:0 12px 24px -20px rgba(14,33,51,.7);transition:transform .15s,box-shadow .15s;animation:rise .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*60ms)}
+.stn:active{transform:scale(.97)}
+.no{flex:none;width:52px;height:52px;border-radius:15px;background:var(--c);display:grid;place-items:center;font-size:27px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16)}
+.stn .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.stn .tx b{font-family:var(--display);font-size:1.16em;font-weight:600;line-height:1.15}
+.stn .tx b small{font-family:var(--sans);font-size:.62em;font-weight:700;color:var(--ink2);vertical-align:.15em;margin-right:2px}
+.stn .sub{color:var(--ink);font-size:.82em}
+.stn .tx i{color:var(--ink2);font-size:.74em}
+.stn .meta{margin-top:5px;font-size:.78em;font-weight:700;color:var(--amber2);display:flex;align-items:center;gap:8px}
+.stn.done{border-color:var(--ok)}
+.stn.done::after{content:"✓";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;font-size:.8em;display:grid;place-items:center}
+.stn.done .meta{color:var(--okink)}
+.stars{letter-spacing:1px;color:var(--gold);font-size:1.1em}
+.stars .off{color:#D9CDB6}
+.homefoot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.homefoot .grow{flex:1}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;min-height:44px;padding:0 10px;font-size:.85em}
+
+/* ---------- buttons ---------- */
+.act{min-height:52px;padding:0 22px;border-radius:14px;border:0;background:var(--sea);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28);transition:transform .1s,opacity .2s}
+.act:active{transform:translateY(2px)}
+.act.go{background:var(--amber);color:#2A1800}
+.act.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.act.small{min-height:44px;padding:0 14px;font-size:.88em}
+.act.danger{background:var(--bad)}
+.act:disabled{opacity:.4;transform:none}
+.act small{font-weight:400;opacity:.8}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts.center{justify-content:center}
+
+/* ---------- station shell ---------- */
+.shead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.shead .no{width:48px;height:48px;font-size:25px;border-radius:14px}
+.shead .sh-t{flex:1;min-width:0}
+.shead h2{font-size:clamp(22px,2.5vw,30px)}
+.ins{color:var(--ink);font-size:.86em;margin-top:2px}
+.ins i{color:var(--ink2)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.ptsbox{font-weight:700;color:var(--amber2);white-space:nowrap}
+.ptsbox b{display:inline-block}
+.ptsbox b.bump{animation:bump .5s}
+.ptsbox span{color:var(--ink2);font-weight:400}
+.bar{width:190px;height:10px;border-radius:6px;background:var(--paper2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#F4C978);border-radius:6px;transition:width .45s cubic-bezier(.3,.9,.3,1)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.2vw,24px);box-shadow:0 18px 34px -26px rgba(14,33,51,.75);animation:cardin .35s cubic-bezier(.2,.9,.3,1.1) both}
+.wtop{display:flex;align-items:center;gap:10px;margin-bottom:6px;min-height:28px}
+.wlab{font-size:.7em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.again{font-size:.72em;font-weight:700;background:#FFF0D6;color:var(--amber2);border-radius:999px;padding:3px 10px}
+.cnt{margin-left:auto;font-size:.78em;font-weight:700;color:var(--ink2)}
+.frow{display:flex;align-items:center;gap:12px;margin-top:14px;min-height:52px;flex-wrap:wrap}
+.frow .fb{flex:1 1 320px}
+.frow .acts{margin-left:auto}
+.fb{border-radius:14px;padding:10px 14px;font-size:.9em;display:none;gap:10px;align-items:flex-start}
+.fb.show{display:flex;animation:in .3s both}
+.fb.ok{background:var(--okbg);color:var(--okink)}
+.fb.bad{background:var(--badbg);color:var(--badink)}
+.fb.info{background:#EAF2FB;color:#22476E}
+.fb .fi{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--ok);font-size:.85em}
+.fb.bad .fi{background:var(--bad)}
+.fb .de{display:block;font-size:.9em;opacity:.9;color:inherit}
+
+/* ---------- 1 word match ---------- */
+.rounds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--paper2);font-weight:700;font-size:.78em;color:var(--ink2)}
+.rchip.cur{background:var(--sea);color:#fff}
+.rchip.fin{background:var(--okbg);color:var(--okink)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(14px,3vw,34px)}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mhead{font-size:.7em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.mc{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:8px 14px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 3px 0 var(--line);transition:transform .12s,background .2s,border-color .2s,box-shadow .2s}
+.mc.de{font-weight:400}
+.mc .tag{width:26px;height:26px;border-radius:50%;background:var(--pc);color:#fff;display:none;place-items:center;font-size:.75em;font-weight:700;flex:none}
+.mc.sel{border-color:var(--amber);background:#FFF4DF;transform:translateY(-2px);box-shadow:0 5px 0 var(--amber)}
+.mc.bad{border-color:var(--bad);background:var(--badbg);animation:shake .42s}
+.mc.done{border-color:var(--pc);background:var(--pcl);box-shadow:none;animation:pop .35s}
+.mc.done .tag{display:grid}
+
+/* ---------- 2 what's the word ---------- */
+.wex{font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.2;margin:2px 0 14px}
+.wsent{font-size:1.08em;line-height:2.1;background:#FFF8EA;border-radius:14px;padding:8px 16px;border:1.5px dashed #D9C9A8}
+.slots{display:inline-flex;gap:10px;vertical-align:middle;margin:0 4px;flex-wrap:wrap}
+.slots .w{display:inline-flex;gap:3px}
+.slot{width:1.3em;height:1.65em;border-bottom:3px solid var(--ink2);display:inline-grid;place-items:center;font-weight:700;background:#fff;border-radius:6px 6px 0 0;line-height:1;transition:border-color .2s,background .2s}
+.slot.hint{color:#B9AE9A}
+.slot.fill{color:var(--ink);border-color:var(--amber)}
+.slots.ok .slot{border-color:var(--ok);color:var(--okink);background:var(--okbg);animation:pop .35s both}
+.slots.bad .slot{border-color:var(--bad);color:var(--badink);background:var(--badbg)}
+.wrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.winput{flex:1 1 260px;min-width:0;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 16px;font-size:1.08em;background:#fff}
+.winput:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(235,163,62,.22)}
+.winput.ok{border-color:var(--ok);background:var(--okbg)}
+.winput.bad{border-color:var(--bad);animation:shake .42s}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;animation:in .3s both}
+.tile{min-width:48px;height:52px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:1.15em;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);padding:0 10px;transition:opacity .2s,transform .1s}
+.tile:active{transform:translateY(2px)}
+.tile.used{opacity:.22}
+.tile.ctl{background:#5D6F86;font-size:.85em}
+
+/* ---------- 3 story ---------- */
+.ptitle{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.pn{font-size:.7em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:999px;padding:4px 10px}
+.ptitle h3{font-size:1.25em}
+.parts{margin-left:auto;display:flex;gap:6px}
+.parts i{width:28px;height:8px;border-radius:4px;background:var(--paper2)}
+.parts i.cur{background:var(--amber)}
+.parts i.fin{background:var(--ok)}
+.stext{font-size:1.04em;line-height:2.2;margin:0}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:5.6em;min-height:44px;margin:2px 2px;padding:0 10px;border-radius:12px;border:2px dashed #C9B999;background:#FFF8EA;color:#B3A584;font-weight:700;vertical-align:middle;line-height:1.15;font-size:.95em;transition:background .2s,border-color .2s}
+.gap.act{border-style:solid;border-color:var(--amber);background:#FFEFD0;color:var(--amber2);box-shadow:0 0 0 4px rgba(235,163,62,.2);animation:breathe 1.8s ease-in-out infinite}
+.gap.fill{border-style:solid;border-color:var(--blue);background:#EAF2FB;color:var(--ink)}
+.gap.ok{border-style:solid;border-color:var(--ok);background:var(--okbg);color:var(--okink);animation:pop .35s both}
+.gap.bad{border-style:solid;border-color:var(--bad);background:var(--badbg);color:var(--badink);animation:shake .42s}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:var(--paper);border:2px solid var(--paper2);margin-top:12px}
+.chip{min-height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--sea);color:#fff;font-weight:700;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);transition:transform .1s,opacity .2s}
+.chip:active{transform:translateY(2px)}
+.chip.used{background:transparent;color:transparent;box-shadow:none;outline:2px dashed #D3C6AC;outline-offset:-2px}
+.bank.solved .chip.used{display:none}
+.bank.solved::before{content:"Extra words:";font-size:.78em;font-weight:700;color:var(--ink2);align-self:center;margin-right:4px}
+
+/* ---------- 4 who says it ---------- */
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 22px;font-family:var(--display);font-size:clamp(21px,2.5vw,29px);line-height:1.3;margin:4px 0 22px;box-shadow:0 6px 0 var(--paper2)}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-16px;width:26px;height:26px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg) skew(8deg,8deg);border-bottom-right-radius:6px}
+.bubble .who{display:block;font-family:var(--sans);font-size:.55em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.spk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sp{display:flex;align-items:center;gap:12px;min-height:68px;border-radius:16px;border:2px solid var(--line);background:#fff;padding:8px 12px;text-align:left;box-shadow:0 3px 0 var(--line);transition:transform .12s,opacity .2s}
+.sp:active{transform:translateY(2px)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.92em;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.sp b{display:block;line-height:1.15}
+.sp small{display:block;color:var(--ink2);font-size:.74em}
+.sp.ok{border-color:var(--ok);background:var(--okbg);animation:pop .35s}
+.sp.bad{border-color:var(--bad);background:var(--badbg);animation:shake .42s}
+.sp.dim{opacity:.45}
+
+/* ---------- 5 debate ---------- */
+.phrase{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-align:center;padding:20px 24px;background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 7px 0 var(--paper2);max-width:760px;margin:6px auto 22px;transition:transform .5s cubic-bezier(.5,-.2,.6,1),opacity .5s}
+.phrase.bad{animation:shake .42s;border-color:var(--bad)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bin{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:196px;border-radius:18px;border:2px solid var(--line);background:#fff;padding:12px;text-align:left;box-shadow:0 4px 0 var(--line);transition:border-color .2s,box-shadow .2s,transform .12s}
+.bin:active{transform:translateY(2px)}
+.bh{display:flex;align-items:flex-start;gap:10px;font-weight:700;line-height:1.2}
+.bh .e{font-size:1.6em;line-height:1}
+.bh small{display:block;font-weight:400;font-size:.74em;color:var(--ink2);margin-top:2px}
+.bh .n{margin-left:auto;background:var(--paper2);border-radius:999px;padding:1px 9px;font-size:.8em}
+.stack{display:flex;flex-direction:column;gap:4px}
+.stack span{font-size:.72em;background:var(--paper);border-radius:8px;padding:4px 8px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack span.new{background:var(--okbg);color:var(--okink);animation:in .35s both}
+.bin.glow{border-color:var(--ok);box-shadow:0 0 0 4px rgba(63,138,105,.22)}
+.bin.want{border-color:var(--ok);border-style:dashed;background:#F4FBF7}
+.bin.bad{border-color:var(--bad);background:var(--badbg)}
+.bin.p .bh .e{color:var(--blue)}
+.intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.intro h3{font-size:1.6em}
+.intro p{max-width:36em}
+.rules{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:2px 0;padding:0;list-style:none}
+.rules li{background:var(--okbg);color:var(--okink);font-weight:700;border-radius:999px;padding:6px 14px;font-size:.88em}
+.zz{width:min(440px,90%);height:auto}
+.zz .line{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.4s .3s ease-in-out forwards}
+.zz text{font-family:var(--sans);font-weight:700;font-size:15px}
+.topic{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;background:var(--sea);color:#fff;font-size:.76em;font-weight:700}
+.side-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.72em;font-weight:700;letter-spacing:.08em}
+.side-tag.PRO{background:var(--okbg);color:var(--okink)}
+.side-tag.CON{background:var(--badbg);color:var(--badink)}
+.bubble.sm{font-size:clamp(20px,2.3vw,26px);margin-bottom:20px}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opt{min-height:60px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:9px 14px;text-align:left;display:flex;gap:12px;align-items:center;box-shadow:0 3px 0 var(--line);transition:transform .12s,opacity .2s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:32px;height:32px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font-weight:700;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .42s}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+
+/* ---------- 6 club finder ---------- */
+.cf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.cf .cf-c{grid-column:1/-1}
+.cf .card{padding:16px}
+.lbl{font-weight:700;font-size:.86em;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lbl .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;font-size:.82em;flex:none}
+.lbl i{font-weight:400;color:var(--ink2);font-size:.92em}
+.clubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.club{min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:row;align-items:center;justify-content:center;font-weight:700;font-size:.76em;gap:6px;padding:4px 8px;text-align:center;line-height:1.15;box-shadow:0 3px 0 var(--line)}
+.club .e{font-size:1.5em;line-height:1;flex:none}
+.club.on{border-color:var(--amber);background:#FFF4DF;box-shadow:0 3px 0 var(--amber)}
+textarea{display:block;width:100%;min-height:180px;height:196px;resize:vertical;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:1em;line-height:1.6;background-color:#FFFEFA;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.6em - 1px),#EFE6D3 calc(1.6em - 1px),#EFE6D3 1.6em);background-position:0 12px;background-attachment:local}
+textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(235,163,62,.22)}
+.crow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.crow input{flex:1 1 160px;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:.92em}
+.wc{font-weight:700;color:var(--amber2);white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:10px;background:var(--paper);border-radius:14px;padding:4px}
+.tab{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:700;font-size:.8em;color:var(--ink2)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(14,33,51,.12)}
+.tabbody{min-height:140px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.sc{min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:.82em;box-shadow:0 2px 0 var(--line)}
+.sc:active{transform:translateY(2px)}
+.sc.w{background:#EAF2FB;border-color:#C8DBF0;box-shadow:0 2px 0 #C8DBF0}
+.ideas{display:grid;gap:6px;font-size:.8em}
+.ideas div{background:var(--paper);border-radius:10px;padding:6px 10px}
+.ideas div.on{background:#FFF4DF;outline:2px solid var(--amber)}
+.ideas b{display:block}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.chead .lbl{flex:1;margin:0}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:5px 10px;text-align:left;font-size:.8em;line-height:1.25}
+.ck .bx{width:26px;height:26px;border-radius:8px;border:2px solid #9AA3B0;display:grid;place-items:center;flex:none;color:transparent;font-weight:700;transition:background .15s}
+.ck.on{border-color:#BFE0CF;background:#F4FBF7}
+.ck.on .bx{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .3s}
+#cdone{flex:none}
+
+/* ---------- result / final ---------- */
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px}
+.bigstk{position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),transparent 55%),var(--c);border:7px solid #fff;box-shadow:0 10px 24px rgba(14,33,51,.35);animation:slap .9s cubic-bezier(.2,1.5,.4,1) both;margin-bottom:12px}
+.bigstk .em{font-size:66px;line-height:1}
+.bigstk .lb{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;font-size:.8em;padding:3px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.result h2{font-size:clamp(28px,3.4vw,40px)}
+.stars3{display:flex;gap:10px;font-size:54px;line-height:1}
+.stars3 i{font-style:normal;color:#DCCFB8;animation:starpop .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+.stars3 i.on{color:var(--gold);text-shadow:0 3px 0 #B97F17}
+.score{font-size:1.1em}
+.final .card{padding:clamp(18px,2.4vw,28px)}
+.fin-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.fin-h h1{font-size:clamp(30px,4vw,46px);font-weight:800}
+.fin-h .grow{flex:1;min-width:240px}
+.namef{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.8em;color:var(--ink2)}
+.namef input{min-height:50px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:1.25em;background:#fff;color:var(--ink);min-width:240px}
+.fin-b{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:18px;align-items:start}
+.ftab{width:100%;border-collapse:collapse}
+.ftab td{padding:9px 8px;border-bottom:1.5px solid var(--paper2);vertical-align:middle}
+.ftab td:first-child{font-weight:700}
+.ftab td.r{text-align:right;white-space:nowrap;font-weight:700}
+.ftab tr.todo td{color:#A69A86}
+.total{display:flex;align-items:center;gap:12px;margin:14px 0 8px;font-family:var(--display);font-size:1.6em;font-weight:600}
+.total b{font-size:1.4em;color:var(--amber2)}
+
+/* ---------- overlay ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(14,33,51,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px;animation:fade .2s both}
+.panel{background:var(--card);border-radius:22px;max-width:920px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:cardin .3s both}
+.panel.sm{max-width:520px;padding:22px;gap:12px}
+.panel .ph{display:flex;align-items:center;gap:10px;background:var(--sea);color:#fff;padding:10px 12px 10px 18px}
+.panel .ph h3{flex:1;font-size:1.2em}
+.panel .pb{overflow:auto;padding:14px 18px 20px;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}
+.wl h4{font-family:var(--display);font-size:1.1em;margin:12px 0 6px}
+.wl h4:first-child{margin-top:0}
+.wl table{width:100%;border-collapse:collapse;font-size:.84em}
+.wl td{padding:6px 8px;border-bottom:1px solid var(--paper2);vertical-align:top}
+.wl td:first-child{font-weight:700;width:30%}
+.wl td:nth-child(2){font-style:italic;color:var(--ink2);width:30%}
+
+#toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--sea);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .35s cubic-bezier(.2,1.2,.4,1);z-index:60;max-width:92vw;text-align:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.cfp{position:absolute;top:-16px;width:10px;height:14px;border-radius:2px;animation:fall var(--d) cubic-bezier(.3,.6,.6,1) forwards}
+.plus{position:fixed;z-index:71;font-weight:800;color:var(--amber2);font-family:var(--display);font-size:26px;animation:floatup .9s ease-out forwards;pointer-events:none;transform:translateX(-50%);text-shadow:0 2px 0 #fff}
+#selftest-report{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--line);padding:10px;margin:10px}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes bump{0%,100%{transform:scale(1)}35%{transform:scale(1.3)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slap{0%{opacity:0;transform:scale(2.2) rotate(-25deg)}60%{opacity:1;transform:scale(.92) rotate(var(--r,0deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+@keyframes starpop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px rgba(235,163,62,.2)}50%{box-shadow:0 0 0 7px rgba(235,163,62,.1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--rot))}}
+@keyframes floatup{0%{opacity:0;margin-top:0}20%{opacity:1}100%{opacity:0;margin-top:-56px}}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr) 300px}
+  .stk{width:70px;height:70px}.stk.on .em{font-size:28px}.stk .lb{font-size:10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cf{grid-template-columns:1fr}
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fin-b{grid-template-columns:1fr}
+  .bar{width:150px}
+}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr}
+  .grid,.spk,.bins{grid-template-columns:1fr}
+  .clubs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shead .side{display:none}
+  .tb .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="tb" id="backBtn" hidden aria-label="Back to the stations">← <span class="t">Stations</span></button>
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#EBA33E"/><path d="M12.4 18.2h15.2c0 7.6-3.5 12.6-7.6 12.6s-7.6-5-7.6-12.6z" fill="#FFF3DC"/><path d="M10.2 18.6c0-5.2 4.4-8.6 9.8-8.6s9.8 3.4 9.8 8.6z" fill="#6B3F12"/><path d="M13.5 13.6l13 0M12 16.4h16" stroke="#8C5A24" stroke-width="1.1" opacity=".8"/><path d="M20 10.2c0-2 .6-3.6 2.4-4.8" stroke="#6B3F12" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+  <div class="ttl"><small id="ttlSmall">Unit 2 · Oak Grove High</small><b id="ttlB">Oak Grove Words</b></div>
+  <span class="pill" id="pill" title="Your points">⭐ <b id="ptsNum">0</b><small id="ptsMax"></small></span>
+  <button class="tb" id="wordsBtn" aria-label="Word list">📒 <span class="t">Words</span></button>
+  <button class="tb" id="sndBtn" aria-label="Sound on or off">🔊</button>
+</header>
+<main id="app"></main>
+<div class="ov" id="ov" hidden></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =====================================================================
+   DATA  (own sentences only – no book text)
+   ===================================================================== */
+const GROUPS = [
+  {id:'safe',  t:'Safety & guns',     e:'🛡️'},
+  {id:'story', t:'Too much choice!',  e:'📖'},
+  {id:'clubs', t:'The four clubs',    e:'🏫'},
+];
+const WORDS = [
+  // Safety & guns (Across cultures, listening, debate)
+  {id:'bear',    g:'safe', en:'the right to bear arms', de:'das Recht, Waffen zu tragen', ex:'the freedom to own and carry a gun'},
+  {id:'amend',   g:'safe', en:'the Second Amendment', de:'der zweite Zusatzartikel (zur US-Verfassung)', ex:'the addition to the US Constitution from 1791 that protects the right to bear arms'},
+  {id:'const',   g:'safe', en:'the Constitution', de:'die Verfassung', ex:'the most important laws of a country'},
+  {id:'house',   g:'safe', en:'household', de:'der Haushalt', ex:'all the people who live together in one home'},
+  {id:'own',     g:'safe', en:'to own', de:'besitzen', ex:'to have something that belongs to you'},
+  {id:'prop',    g:'safe', en:'property', de:'das Eigentum, der Besitz', ex:'the things that belong to you'},
+  {id:'inj',     g:'safe', en:'injured', de:'verletzt', ex:'hurt'},
+  {id:'inc',     g:'safe', en:'incident', de:'der Vorfall', ex:'something that happens, often something bad'},
+  {id:'demand',  g:'safe', en:'to demand', de:'fordern', ex:'to ask for something very strongly'},
+  {id:'laws',    g:'safe', en:'stricter gun laws', de:'strengere Waffengesetze', ex:'harder rules about who can have a gun'},
+  {id:'org',     g:'safe', en:'pro-gun organization', de:'die Pro-Waffen-Organisation', ex:'a group that fights for the right to own guns'},
+  {id:'metal',   g:'safe', en:'metal detector', de:'der Metalldetektor', ex:'a machine that finds metal things, for example keys or knives'},
+  {id:'cctv',    g:'safe', en:'CCTV', de:'die Videoüberwachung', ex:'cameras that film a place all the time'},
+  {id:'drill',   g:'safe', en:'shooter drill', de:'die Amokübung', ex:'practice at school for what to do if a dangerous person comes in'},
+  {id:'counter', g:'safe', en:'counter-protester', de:'der Gegendemonstrant / die Gegendemonstrantin', ex:'a person who protests against other protesters'},
+  {id:'prevent', g:'safe', en:'to prevent', de:'verhindern', ex:'to stop something before it happens'},
+  {id:'privacy', g:'safe', en:'privacy', de:'die Privatsphäre', ex:'when other people can’t watch you or see your private things'},
+  {id:'guard',   g:'safe', en:'armed guard', de:'die bewaffnete Sicherheitskraft', ex:'a security person who carries a gun'},
+  // Too much choice! (story)
+  {id:'join',    g:'story', en:'to join a club', de:'einem Club / einer AG beitreten', ex:'to become a member of a club'},
+  {id:'extra',   g:'story', en:'extra activities', de:'zusätzliche Aktivitäten', ex:'things you do after lessons'},
+  {id:'take',    g:'story', en:'to take part', de:'teilnehmen', ex:'to join in'},
+  {id:'local',   g:'story', en:'local clubs', de:'Vereine vor Ort', ex:'clubs in your town'},
+  {id:'center',  g:'story', en:'the center of our universe', de:'der Mittelpunkt unseres Universums', ex:'the most important place'},
+  {id:'list',    g:'story', en:'to list', de:'auflisten', ex:'to write things one under the other'},
+  {id:'stmt',    g:'story', en:'statement', de:'die Aussage', ex:'something somebody says or writes'},
+  {id:'choice',  g:'story', en:'too much choice', de:'zu viel Auswahl', ex:'too many things to choose from'},
+  {id:'joking',  g:'story', en:'Just joking!', de:'War nur Spaß!', ex:'I didn’t mean it.'},
+  {id:'emb',     g:'story', en:'embarrassing', de:'peinlich', ex:'makes you feel silly in front of others'},
+  {id:'end',     g:'story', en:'to never let sb hear the end of it', de:'jdn. ewig damit aufziehen', ex:'to tease somebody about it for a long time'},
+  {id:'arg',     g:'story', en:'argument', de:'der Streit', ex:'when people talk angrily because they disagree'},
+  {id:'stretch', g:'story', en:'to stretch', de:'(sich) dehnen', ex:'to make your arms and legs long'},
+  {id:'practice',g:'story', en:'practice', de:'das Training', ex:'training'},
+  {id:'pretty',  g:'story', en:'pretty hard', de:'ziemlich schwer', ex:'quite difficult'},
+  {id:'through', g:'story', en:'to get through', de:'schaffen, bestehen', ex:'to pass, to be successful in'},
+  {id:'tryouts', g:'story', en:'tryouts', de:'das Auswahltraining', ex:'a test to find the best people for a team'},
+  {id:'resume',  g:'story', en:'résumé', de:'der Lebenslauf', ex:'a list of your education and experience'},
+  {id:'college', g:'story', en:'college', de:'die Hochschule, das College', ex:'a university in the US'},
+  {id:'aware',   g:'story', en:'social awareness', de:'soziales Bewusstsein', ex:'knowing about problems in society'},
+  {id:'teamwork',g:'story', en:'teamwork', de:'die Teamarbeit', ex:'working well together'},
+  {id:'reporter',g:'story', en:'reporter', de:'der Reporter / die Reporterin', ex:'a person who writes news'},
+  {id:'point',   g:'story', en:'You’ve got a point.', de:'Da hast du recht.', ex:'You’re right.'},
+  {id:'caf',     g:'story', en:'cafeteria', de:'die Mensa, die Cafeteria', ex:'the restaurant at school'},
+  {id:'head',    g:'story', en:'to head over (there)', de:'rübergehen', ex:'to go there'},
+  {id:'dream',   g:'story', en:'the dream team', de:'das Traumteam', ex:'the perfect team'},
+  // The four clubs (presentations)
+  {id:'coach',   g:'clubs', en:'head coach', de:'der Cheftrainer / die Cheftrainerin', ex:'the most important trainer'},
+  {id:'athletic',g:'clubs', en:'athletic', de:'sportlich', ex:'good at sports'},
+  {id:'upfor',   g:'clubs', en:'to be up for sth', de:'Lust haben auf etw.', ex:'to want to do something'},
+  {id:'tough',   g:'clubs', en:'tough', de:'hart', ex:'hard'},
+  {id:'held',    g:'clubs', en:'to be held', de:'stattfinden', ex:'to take place'},
+  {id:'moves',   g:'clubs', en:'moves', de:'die Bewegungen, die Moves', ex:'dance or sports movements'},
+  {id:'organizer',g:'clubs', en:'organizer', de:'der Organisator / die Organisatorin', ex:'a person who plans things'},
+  {id:'commserv',g:'clubs', en:'community service', de:'gemeinnützige Arbeit', ex:'work to help people in your town'},
+  {id:'regular', g:'clubs', en:'regular', de:'regelmäßig', ex:'happening often'},
+  {id:'nursing', g:'clubs', en:'nursing home', de:'das Pflegeheim', ex:'a home where old people get care'},
+  {id:'assist',  g:'clubs', en:'to assist', de:'helfen, unterstützen', ex:'to help'},
+  {id:'elderly', g:'clubs', en:'the elderly', de:'ältere Menschen', ex:'old people'},
+  {id:'grateful',g:'clubs', en:'grateful', de:'dankbar', ex:'thankful'},
+  {id:'cleanup', g:'clubs', en:'clean-up tour', de:'die Aufräumaktion', ex:'collecting trash in a place'},
+  {id:'brain',   g:'clubs', en:'to brainstorm', de:'Ideen sammeln', ex:'to collect ideas'},
+  {id:'editor',  g:'clubs', en:'chief editor', de:'der Chefredakteur / die Chefredakteurin', ex:'the boss of a newspaper or yearbook'},
+  {id:'depend',  g:'clubs', en:'to depend on', de:'sich verlassen auf, angewiesen sein auf', ex:'to need'},
+  {id:'dropby',  g:'clubs', en:'to drop by', de:'vorbeikommen', ex:'to visit for a short time'},
+  {id:'topics',  g:'clubs', en:'current topics', de:'aktuelle Themen', ex:'things that are happening now'},
+  {id:'tourn',   g:'clubs', en:'tournament', de:'das Turnier', ex:'a competition with many teams'},
+];
+// words that must not appear in the same Word-match round (too similar in German)
+const CLASH = [['amend','const'],['amend','bear']];
+
+// Station 2 · What's the word?  (s: own context sentence, ___ = gap)
+const WTW = [
+  {w:'metal',    ex:'a machine that finds metal things, for example keys or knives', s:'At the airport, everyone has to walk through a ___.', a:'metal detector'},
+  {w:'cctv',     ex:'cameras that film a place all the time', s:'Our school has ___ in the hallways. It helped to find out who damaged the lockers.', a:'CCTV', alt:['c.c.t.v']},
+  {w:'demand',   ex:'to ask for something very strongly', s:'Many Americans ___ stricter gun laws, but others don’t want any change.', a:'demand'},
+  {w:'privacy',  ex:'when other people can’t watch you or see your private things', s:'Some students are against CCTV at school because they want more ___.', a:'privacy'},
+  {w:'tryouts',  ex:'a test to find the best people for a team', s:'Do you want to be a cheerleader? Then come to the ___ this week!', a:'tryouts', alt:['try-outs','try outs']},
+  {w:'emb',      ex:'makes you feel silly in front of others', s:'Kelsey thinks it would be too ___ to join a club with Carl in it.', a:'embarrassing'},
+  {w:'resume',   ex:'a list of your education and experience', s:'Community Service looks great on your ___ when you apply to college.', a:'résumé', alt:['resume']},
+  {w:'teamwork', ex:'working well together', s:'In the Yearbook Club, ___ is really important – nobody can make a yearbook alone.', a:'teamwork'},
+  {w:'grateful', ex:'thankful', s:'The old people in the nursing home were very ___ for the visits.', a:'grateful'},
+  {w:'coach',    ex:'the most important trainer', s:'Susan is the ___ of the cheerleading team.', a:'head coach'},
+  {w:'tourn',    ex:'a competition with many teams', s:'If the Debate Club is good, it can take part in a big ___ in June.', a:'tournament'},
+  {w:'athletic', ex:'good at sports', s:'Cheerleaders need to be ___ – the practice is tough!', a:'athletic'},
+];
+
+// Station 3 · The story in short – OWN summary; {answer} = gap, x = extra words in the bank
+const STORY = [
+  {t:'Too many clubs', x:['grateful','tough'],
+   text:'Luisa is an exchange student from Germany. Her host sister Kelsey says Luisa should {join} a club this year. At Oak Grove High School, almost all students have a club or an activity. In Germany, schools offer {extra activities} after lessons too, but not every student {takes part}. Many German kids do their sports in {local clubs} in their town. For Kelsey, school is the {center} of her universe. The girls look at a page with all the clubs and {statements} from their members. Luisa thinks there is {too much choice}!'},
+  {t:'Debate Club or cheerleading?', x:['reporter','nursing home'],
+   text:'First, Kelsey says she might join the Debate Club because a boy she likes thinks it’s great. But then she says she was only {joking}. A club with Carl in it would be far too {embarrassing}, and her brother Noah would tease her about it forever. Now Luisa understands why Kelsey and Noah had an {argument} yesterday: it was about Carl! What about cheerleading? It’s a good way to move and {stretch} your arms and legs after a long school day. But {practice} is tough, and the {tryouts} are even harder.'},
+  {t:'The Yearbook Club', x:['athletic','grateful'],
+   text:'Kelsey also thinks about Community Service, because it would look best on a {résumé}. She says that {colleges} like students who care about other people and are good at {teamwork}. But Luisa likes the Yearbook Club, where they could be part of all the big school events. Kelsey wants to be a {reporter} one day, and Luisa is good with a camera. “You’ve got a {point},” Kelsey says. The club meets in a room behind the {cafeteria}, so the girls get some lunch and {head over} there. Here comes the {dream team}!'},
+];
+
+// Station 4 · Who says it? – paraphrases
+const SPEAKERS = [
+  {id:'kelsey', name:'Kelsey',      role:'host sister',       ini:'Ke', c:'#D9566E'},
+  {id:'luisa',  name:'Luisa',       role:'exchange student',  ini:'Lu', c:'#3C7DBF'},
+  {id:'susan',  name:'Susan',       role:'Cheerleading',      ini:'Su', c:'#D08F1F'},
+  {id:'leila',  name:'Leila',       role:'Community Service', ini:'Le', c:'#3F8A69'},
+  {id:'jordan', name:'Jordan',      role:'Yearbook Club',     ini:'Jo', c:'#2B7A8C'},
+  {id:'debate', name:'Debate Club', role:'club member',       ini:'DC', c:'#7A5BA8'},
+];
+const WHO = [
+  {s:'kelsey', t:'I was only kidding! I’d never join a club with Carl in it.', why:'Kelsey doesn’t really want to join the Debate Club – Carl is there.'},
+  {s:'kelsey', t:'Moving around after a long day in class feels great – but I’m not sure I’d get through the tryouts.', why:'Kelsey thinks about cheerleading.'},
+  {s:'kelsey', t:'Community Service would look best on our résumés, Luisa – colleges love that!', why:'Kelsey thinks about Community Service because of college.'},
+  {s:'kelsey', t:'OK, Luisa, let’s try it! The Yearbook Club meets right behind the cafeteria.', why:'In the end, Kelsey agrees to try the Yearbook Club.'},
+  {s:'luisa',  t:'Back home in Germany, lots of kids do their sports in clubs in their town.', why:'Luisa compares Oak Grove with schools in Germany.'},
+  {s:'luisa',  t:'Kelsey, in the Yearbook Club we could be part of all the big school events!', why:'The Yearbook Club is Luisa’s idea.'},
+  {s:'luisa',  t:'You want to be a reporter one day, Kelsey – and I can take pretty good photos!', why:'Luisa thinks they would be a great team in the Yearbook Club.'},
+  {s:'susan',  t:'Our cheerleading team is the best one around here.', why:'Susan is the head coach of the cheerleading team.'},
+  {s:'susan',  t:'Are you good at sports? Show us what you can do at our tryouts!', why:'Susan is looking for athletic students for her team.'},
+  {s:'leila',  t:'Last year we often visited a nursing home, and the old people there were really thankful.', why:'Leila is the organizer of Community Service.'},
+  {s:'leila',  t:'We also cleaned up the beach – and we’re always looking for new ideas.', why:'Leila talks about the clean-up tours and brainstorming.'},
+  {s:'jordan', t:'Without your talents, our yearbook can’t be fun and creative.', why:'Jordan is the chief editor of the Yearbook Club.'},
+  {s:'jordan', t:'Our designer Dale always wants great pictures for the yearbook.', why:'Jordan talks about Dale, the chief designer.'},
+  {s:'debate', t:'Do you like discussing things that are in the news right now? Come and join us!', why:'The Debate Club talks about current topics.'},
+  {s:'debate', t:'If we’re good enough, we’ll compete in a big national tournament in June.', why:'The Debate Club wants to take part in a national tournament.'},
+];
+
+// Station 5 · Debate phrases (book phrase bank + "adding")
+const BINS = [
+  {id:'p', t:'Presenting',           e:'🗣️', h:'You start or add an argument.',            de:'ein Argument vorbringen'},
+  {id:'a', t:'Agreeing',             e:'👍', h:'You think the same (or partly the same).',  de:'zustimmen'},
+  {id:'d', t:'Disagreeing politely', e:'✋', h:'You think differently – often with “but”.',  de:'höflich widersprechen'},
+];
+const SORT = [
+  {b:'p', t:'First of all, I would like to say that …'},
+  {b:'p', t:'To begin with, …'},
+  {b:'p', t:'In my opinion, …'},
+  {b:'p', t:'Personally, I think …'},
+  {b:'p', t:'I’m sure that …'},
+  {b:'p', t:'Another point is …', n:'You add a new argument.'},
+  {b:'p', t:'What’s more, …', n:'You add a new argument.'},
+  {b:'a', t:'I entirely agree with you.'},
+  {b:'a', t:'I think so too.'},
+  {b:'a', t:'I share your opinion.'},
+  {b:'a', t:'That’s a good point.'},
+  {b:'a', t:'Perhaps you’re right there.', n:'You agree – maybe only a little.'},
+  {b:'d', t:'I see your point, but …', n:'“but” shows that you disagree.'},
+  {b:'d', t:'Maybe you’re right, but …', n:'“but” shows that you disagree.'},
+  {b:'d', t:'I’m not sure about that.'},
+  {b:'d', t:'Sorry, I’m of a different opinion.'},
+  {b:'d', t:'No, I don’t think so.'},
+];
+// k: ok = good reaction · mix = phrase and idea don't fit · rude = impolite · off = doesn't react to the argument
+const REACT = [
+  {tag:'🚪 Metal detectors', side:'PRO', s:'In my opinion, metal detectors would make everyone at school feel safer.', o:[
+    {k:'ok',   t:'I see your point, but metal detectors are very expensive. We could spend the money on more teachers instead.'},
+    {k:'mix',  t:'I entirely agree with you. Metal detectors are a terrible idea.'},
+    {k:'rude', t:'That’s a silly idea. Next!'}]},
+  {tag:'🔔 Shooter drills', side:'CON', s:'Shooter drills can be scary for younger students.', o:[
+    {k:'ok',   t:'That’s a good point. Maybe teachers could explain the drills carefully first.'},
+    {k:'mix',  t:'No, I don’t think so. Drills are really scary for young kids.'},
+    {k:'rude', t:'Whatever. Drills are boring anyway.'}]},
+  {tag:'📹 CCTV', side:'PRO', s:'CCTV can help to find out who damaged or stole something at school.', o:[
+    {k:'ok',   t:'I’m not sure about that. What about our privacy? Who watches all the videos?'},
+    {k:'mix',  t:'Sorry, I’m of a different opinion. CCTV is really helpful.'},
+    {k:'off',  t:'To begin with, I’d like to talk about the food in our cafeteria.'}]},
+  {tag:'🚪 Metal detectors', side:'CON', s:'With metal detectors, our school would feel like an airport.', o:[
+    {k:'ok',   t:'Maybe you’re right, but waiting in line for a few minutes is OK if everyone feels safer.'},
+    {k:'mix',  t:'I think so too. Metal detectors would make school feel more normal.'},
+    {k:'rude', t:'You always say stupid things.'}]},
+  {tag:'🔔 Shooter drills', side:'PRO', s:'Thanks to drills, everyone knows what to do in an emergency.', o:[
+    {k:'ok',   t:'That’s a good point. What’s more, students learn to stay calm and listen to their teachers.'},
+    {k:'mix',  t:'I share your opinion. Drills are completely useless.'},
+    {k:'off',  t:'Drills? Let’s talk about our next field trip instead.'}]},
+  {tag:'🚪 Metal detectors', side:'CON', s:'Metal detectors cost a lot of money. We need more counselors and new books.', o:[
+    {k:'ok',   t:'I see your point, but for many parents, safety is more important than new books.'},
+    {k:'mix',  t:'I entirely agree with you. Let’s buy metal detectors right away.'},
+    {k:'rude', t:'Money, money, money – you’re so boring!'}]},
+  {tag:'📹 CCTV', side:'PRO', s:'Parents would feel calmer if our school had CCTV.', o:[
+    {k:'ok',   t:'Perhaps you’re right there. But students should know who watches the videos.'},
+    {k:'mix',  t:'No, I don’t think so. Parents would feel much calmer.'},
+    {k:'off',  t:'First of all, I would like to say that I love basketball.'}]},
+  {tag:'🛡️ School safety', side:'CON', s:'Our real problem at school isn’t weapons – it’s bullying.', o:[
+    {k:'ok',   t:'That’s a good point. Maybe CCTV could also help to stop bullying in the hallways.'},
+    {k:'mix',  t:'Sorry, I’m of a different opinion. Bullying is our biggest problem.'},
+    {k:'rude', t:'Who cares? That’s not interesting.'}]},
+  {tag:'🏫 Clubs', side:'', s:'In my opinion, every student should join at least one club.', o:[
+    {k:'ok',   t:'I’m not sure about that. Some students have to look after their little brothers and sisters after school.'},
+    {k:'mix',  t:'I’m not sure about that. Everybody should join a club.'},
+    {k:'rude', t:'That’s the worst idea I’ve ever heard.'}]},
+  {tag:'🏫 Clubs', side:'', s:'Community Service is the best club because you help other people.', o:[
+    {k:'ok',   t:'I share your opinion. What’s more, it looks great on your résumé.'},
+    {k:'mix',  t:'I share your opinion. Community Service is the most boring club.'},
+    {k:'off',  t:'To begin with, I don’t like pizza.'}]},
+];
+const RFB = {
+  ok:  ['Good reaction! It’s polite, it reacts to the argument first – and it gives a reason.', 'Höflich, geht auf das Argument ein und nennt einen Grund.'],
+  mix: ['The phrase and the idea don’t fit together: it starts like “I agree” or “I disagree” – and then says the opposite.', 'Redemittel und Inhalt passen nicht zusammen.'],
+  rude:['That’s not polite. In a debate, you criticize the argument – never the person.', 'Unhöflich – kritisiere das Argument, nicht die Person.'],
+  off: ['This doesn’t react to what the other side said. Comment first – then give your argument.', 'Erst auf das Argument eingehen, dann das eigene nennen.'],
+};
+
+// Station 6 · Club finder
+const CLUBS = [
+  {id:'cheer', name:'Cheerleading',      e:'📣', start:'I would join the cheerleading team because ', who:'Susan', ideas:['the best team in the area','tough practice','tryouts this week and next week','dancing and sports moves']},
+  {id:'cs',    name:'Community Service', e:'🤝', start:'I would join Community Service because ',      who:'Leila', ideas:['visits to a nursing home','helping the elderly','clean-up tours on the beach','looks great on a résumé']},
+  {id:'yb',    name:'Yearbook Club',     e:'📸', start:'I would join the Yearbook Club because ',      who:'Jordan & Dale', ideas:['writing and taking photos','design','all the big school events','fun and creative work']},
+  {id:'deb',   name:'Debate Club',       e:'🎤', start:'I would join the Debate Club because ',        who:'Debate Club', ideas:['discussing current topics','learning to give good arguments','a big tournament in June']},
+];
+const STARTERS = [
+  ['I would join the … because …', 'I would join the '],
+  ['I think it would be fun to …', 'I think it would be fun to '],
+  ['I’m good at …, so …', 'I’m good at '],
+  ['What’s more, …', 'What’s more, '],
+  ['Another point is …', 'Another point is '],
+  ['On the other hand, …', 'On the other hand, '],
+  ['I wouldn’t join the … because …', 'I wouldn’t join the '],
+  ['At my school in Germany, …', 'At my school in Germany, '],
+  ['That’s why …', 'That’s why '],
+];
+const USEFUL = ['athletic','tough practice','tryouts','moves','teamwork','social awareness','résumé','the elderly','grateful','brainstorm','current topics','tournament','I’m up for','depend on','reporter','photographer','school events'];
+const CHECKS = [
+  ['I named the club I would join.', 'Club genannt'],
+  ['I gave at least two reasons (because …, What’s more, …).', 'mind. zwei Gründe'],
+  ['I wrote about a club I wouldn’t join – and why.', 'ein Club, den du nicht wählst'],
+  ['I used at least three words from this lesson.', 'drei neue Wörter'],
+  ['I wrote at least five sentences.', 'mind. fünf Sätze'],
+  ['I checked capital letters, spelling and punctuation ( . , ? ).', 'Großschreibung, Rechtschreibung, Satzzeichen'],
+];
+
+const STATIONS = [
+  {id:1, t:'Word match',         e:'🧩', c:'#3C7DBF', sub:'English ↔ German',          de:'Englisch und Deutsch verbinden',      stk:'Matchmaker',
+   ins:'Tap an English word – then its German partner.', insDe:'Tippe ein englisches Wort an und dann die passende deutsche Bedeutung.'},
+  {id:2, t:'What’s the word?',   e:'🔍', c:'#E2A93B', sub:'Explanation → word',         de:'Erklärung lesen, Wort schreiben',     stk:'Word detective',
+   ins:'Read the explanation and type the missing word.', insDe:'Lies die Erklärung und schreibe das fehlende Wort.'},
+  {id:3, t:'The story in short', e:'📖', c:'#3F8A69', sub:'Fill the gaps',              de:'Lückentext zu „Too much choice!“',    stk:'Story pro',
+   ins:'Tap a word – it jumps into the orange gap. Then tap Check.', insDe:'Tippe ein Wort an – es landet in der orangen Lücke.'},
+  {id:4, t:'Who says it?',       e:'💬', c:'#C24555', sub:'Kelsey, Luisa or a club?',   de:'Wer sagt das?',                       stk:'Quote expert',
+   ins:'Who says this – in the story or in a club presentation?', insDe:'Wer sagt das – in der Geschichte oder in einer Club-Vorstellung?'},
+  {id:5, t:'Debate phrases',     e:'🎤', c:'#2B7A8C', sub:'Sort them – then react',     de:'Redemittel sortieren und reagieren',  stk:'Debate star',
+   ins:'Where does the phrase belong?', insDe:'Wohin gehört das Redemittel?'},
+  {id:6, t:'Club finder',        e:'✍️', c:'#7A5BA8', sub:'Write: I would join …',      de:'Kurzen Text schreiben',               stk:'Club writer',
+   ins:'Which club would you join? Write 5–8 sentences.', insDe:'Welchen Club würdest du wählen? Schreibe 5–8 Sätze.'},
+];
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app = $('#app');
+let ST = false;            // selftest running
+let FAST = false;          // timers → microtasks (selftest)
+let DEMO = false;          // screenshot demo: no auto-advance
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function later(fn, ms){ if(FAST) queueMicrotask(fn); else setTimeout(fn, ms); }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const uniq = arr => new Set(arr).size === arr.length;
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+/** normalise typed answers: accents, curly/straight quotes, dashes, case, spaces, final punctuation */
+function fold(s){
+  return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[‘’ʼ´`]/g,"'").replace(/[“”„]/g,'"')
+    .replace(/[‐‑‒–—]/g,'-')
+    .toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?,;:]+$/,'').trim();
+}
+function isRight(v, it){
+  const ok = [it.a].concat(it.alt||[]).map(fold);
+  let x = fold(v);
+  if(ok.includes(x)) return true;
+  x = x.replace(/^(to|a|an|the) /,'');
+  return ok.includes(x);
+}
+const wordById = id => WORDS.find(w => w.id === id);
+const clash = (a,b) => CLASH.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+function parseStory(p){
+  const segs = p.text.split(/\{([^}]+)\}/);
+  const ans = segs.filter((s,i) => i%2===1);
+  return {t:p.t, segs, ans, bank:ans.concat(p.x)};
+}
+const STORY_GAPS = STORY.reduce((n,p) => n + parseStory(p).ans.length, 0);
+const MAX = {1:18, 2:WTW.length*2, 3:STORY_GAPS, 4:WHO.length, 5:SORT.length+REACT.length, 6:0};
+const TOTAL_MAX = [1,2,3,4,5].reduce((s,i) => s+MAX[i], 0);
+const META = {1:'3 rounds · 18 pairs', 2:WTW.length+' words', 3:STORY.length+' parts · '+STORY_GAPS+' gaps', 4:WHO.length+' quotes', 5:SORT.length+' phrases · '+REACT.length+' reactions', 6:'short text'};
+const PRAISE = ['Great!','Well done!','Excellent!','Super!','Nice one!','Perfect!'];
+
+/* ---------- storage (prefix ogwords:) ---------- */
+const PFX = 'ogwords:';
+let mem = null;  // in-memory store for selftest / demo screenshots
+const store = {
+  get(k){ try{ return mem ? (k in mem ? mem[k] : null) : localStorage.getItem(PFX+k); }catch(e){ return null; } },
+  set(k,v){ try{ if(mem) mem[k]=String(v); else localStorage.setItem(PFX+k, String(v)); }catch(e){} },
+  del(k){ try{ if(mem) delete mem[k]; else localStorage.removeItem(PFX+k); }catch(e){} },
+};
+function loadP(){ try{ const p = JSON.parse(store.get('progress')||'{}'); return {st:p.st||{}, fresh:p.fresh||null}; }catch(e){ return {st:{}, fresh:null}; } }
+function saveP(){ store.set('progress', JSON.stringify(P)); }
+let P = {st:{}, fresh:null};
+const totalPts = () => [1,2,3,4,5].reduce((s,i) => s + ((P.st[i] && P.st[i].best) || 0), 0);
+const isDone = id => !!(P.st[id] && P.st[id].done);
+const starsFor = (pts,max) => !max ? 3 : pts/max >= .9 ? 3 : pts/max >= .65 ? 2 : 1;
+function loadClub(){ try{ const c = JSON.parse(store.get('club')||'{}'); return {text:c.text||'', name:c.name||'', checks:Array.isArray(c.checks)?c.checks:[], club:c.club||null, tab:c.tab||'st'}; }catch(e){ return {text:'',name:'',checks:[],club:null,tab:'st'}; } }
+function saveClub(c){ store.set('club', JSON.stringify(c)); }
+
+/* ---------- sound ---------- */
+let SOUND = true, AC = null;
+function tone(f, t0, dur, type, g){
+  const t = AC.currentTime + t0, o = AC.createOscillator(), gn = AC.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(g || .05, t+.012); gn.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t+dur+.03);
+}
+function snd(k){
+  if(!SOUND || ST) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    if(k==='tick') tone(880,0,.05,'sine',.025);
+    else if(k==='ding'){ tone(988,0,.13,'triangle',.07); tone(1319,.08,.2,'triangle',.07); }
+    else if(k==='pop') tone(700,0,.09,'sine',.04);
+    else if(k==='buzz'){ tone(200,0,.16,'square',.02); tone(170,.09,.18,'square',.02); }
+    else if(k==='fanfare'){ [523,659,784,1047].forEach((f,i) => tone(f, i*.11, i===3?.45:.2, 'triangle', .07)); }
+  }catch(e){}
+}
+
+/* ---------- fx ---------- */
+function confetti(n){
+  if(ST || REDUCED) return;
+  const fx = $('#fx'), cols = ['#EBA33E','#3C7DBF','#3F8A69','#C24555','#2B7A8C','#7A5BA8','#F4C978'];
+  for(let i=0;i<(n||70);i++){
+    const d = document.createElement('i'); d.className = 'cfp';
+    d.style.left = (Math.random()*100)+'vw'; d.style.background = cols[i%cols.length];
+    d.style.setProperty('--x', (Math.random()*220-110)+'px'); d.style.setProperty('--rot', (Math.random()*900-450)+'deg');
+    d.style.setProperty('--d', (1.6+Math.random()*1.3)+'s'); d.style.animationDelay = (Math.random()*.35)+'s';
+    if(i%3===0) d.style.borderRadius = '50%';
+    fx.appendChild(d); setTimeout(() => d.remove(), 3600);
+  }
+}
+function floatPlus(n, el){
+  if(ST || !el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'plus'; s.textContent = '+'+n;
+  s.style.left = (r.left + r.width/2)+'px'; s.style.top = (r.top - 6)+'px';
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+}
+let toastT = null;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
+/** a button that appears where the finger just tapped ignores taps for a moment (double-tap safety) */
+function guard(b){ if(FAST || !b) return; b.disabled = true; setTimeout(() => { b.disabled = false; }, 380); }
+function reflow(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* =====================================================================
+   SHELL / HEADER
+   ===================================================================== */
+let view = {name:'home'};
+let run = null;
+function setHeader(title, back, small){
+  $('#ttlB').textContent = title;
+  $('#ttlSmall').textContent = small || 'Unit 2 · Oak Grove High';
+  $('#backBtn').hidden = !back;
+  $('#pill').hidden = view.name === 'station';
+  updatePill(false);
+}
+function updatePill(bump){
+  $('#ptsNum').textContent = totalPts();
+  $('#ptsMax').textContent = ' / '+TOTAL_MAX;
+  if(bump) reflow($('#pill'), 'bump');
+}
+function insHtml(st, en, de){ return `${esc(en||st.ins)} <i>${esc(de||st.insDe)}</i>`; }
+function shell(st, o){
+  o = o || {};
+  return `<section class="stage" style="--c:${st.c}">
+    <div class="shead">
+      <div class="no" style="--c:${st.c}" aria-hidden="true">${st.e}</div>
+      <div class="sh-t"><h2>${esc(st.t)}</h2><p class="ins" id="ins">${insHtml(st)}</p></div>
+      <div class="side">${o.club ? `<div class="ptsbox">📝 <b id="wcTop">0</b> <span>words</span></div>`
+        : `<div class="ptsbox">⭐ <b id="runPts">0</b> <span>/ ${MAX[st.id]} points</span></div>`}
+        <div class="bar"><i id="bar"></i></div></div>
+    </div>
+    <div id="stage"></div>
+  </section>`;
+}
+function setIns(en, de){ const el = $('#ins'); if(el) el.innerHTML = `${esc(en)} <i>${esc(de)}</i>`; }
+function setBar(f){ const b = $('#bar'); if(b) b.style.width = Math.round(Math.max(0, Math.min(1, f))*100)+'%'; }
+function addPts(n, el){
+  if(!run || !n) return;
+  run.pts += n;
+  const b = $('#runPts'); if(b){ b.textContent = run.pts; reflow(b, 'bump'); }
+  floatPlus(n, el); snd('ding');
+}
+function fb(kind, html){
+  const el = $('#fb'); if(!el) return;
+  el.className = 'fb show '+kind;
+  el.innerHTML = `<span class="fi" aria-hidden="true">${kind==='bad'?'✗':'✓'}</span><span>${html}</span>`;
+}
+function showNext(fn, label){
+  const row = $('#nextRow'), b = $('#nx'); if(!row || !b) return;
+  row.hidden = false; if(label) b.textContent = label;
+  guard(b);
+  b.onclick = fn;
+}
+/** auto-advance after a correct answer (Next button works too); token-guarded so it fires once */
+function advance(fn, ms){
+  const r = run, t = r.tok;
+  const go = () => { if(run === r && r.tok === t) fn(); };
+  showNext(go);
+  if(!DEMO) later(go, ms);
+}
+const frow = () => `<div class="frow"><div class="fb" id="fb" aria-live="polite"></div><div class="acts" id="nextRow" hidden><button class="act" id="nx">Next →</button></div></div>`;
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+const ROT = [-8,6,-4,9,-6,4];
+function stickerHtml(st, on, fresh){
+  return on ? `<div class="stk on${fresh?' fresh':''}" style="--c:${st.c};--r:${ROT[st.id-1]}deg" title="${esc(st.stk)}"><span class="em">${st.e}</span><span class="lb">${esc(st.stk)}</span></div>`
+            : `<div class="stk off" aria-label="Station ${st.id} sticker missing"><span>${st.id}</span></div>`;
+}
+function lockerHtml(fresh){
+  const n = STATIONS.filter(s => isDone(s.id)).length;
+  return `<div class="locker"><div class="vents"><i></i><i></i><i></i></div><span class="handle"></span>
+    <div class="lh"><b>My sticker locker</b><span>${n} / 6</span></div>
+    <div class="stk-grid">${STATIONS.map(s => stickerHtml(s, isDone(s.id), fresh===s.id)).join('')}</div>
+    <p class="lf">${n === 6 ? 'All six stickers – dream team! 🎉' : 'Finish a station to stick its sticker here.'}</p></div>`;
+}
+const starsHtml = n => `<span class="stars" aria-label="${n} of 3 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3-n)}</span></span>`;
+function stationCard(st, i){
+  const s = P.st[st.id], done = s && s.done;
+  const meta = done ? (st.id===6 ? '✓ Text written' : `${starsHtml(s.stars)} <span>${s.best} / ${MAX[st.id]} points</span>`) : esc(META[st.id]);
+  return `<button class="stn${done?' done':''}" data-go="${st.id}" style="--c:${st.c};--i:${i}">
+    <span class="no" aria-hidden="true">${st.e}</span>
+    <span class="tx"><b><small>${st.id}</small> ${esc(st.t)}</b><span class="sub">${esc(st.sub)}</span><i>${esc(st.de)}</i><span class="meta">${meta}</span></span>
+  </button>`;
+}
+function showHome(){
+  view = {name:'home'}; run = null;
+  setHeader('Oak Grove Words', false);
+  const fresh = P.fresh;
+  app.innerHTML = `<section class="home">
+    <div class="hero">
+      <div class="hello">
+        <p class="eyebrow">Unit 2 · Lesson 3 · Homework</p>
+        <h1>Oak Grove <em>Words</em></h1>
+        <p class="lead">Practice the words and phrases from <b>Guns in America</b>, our <b>debate</b> and the story <b>Too much choice!</b></p>
+        <p class="de">Mach alle sechs Stationen. Für jede fertige Station bekommst du einen Sticker.</p>
+        <div class="how"><span>⭐ points for right answers on the first try</span><span>★★★ up to 3 stars per station</span><span>🏷️ a sticker for every station</span></div>
+      </div>
+      ${lockerHtml(fresh)}
+    </div>
+    <div class="grid">${STATIONS.map(stationCard).join('')}</div>
+    <div class="homefoot">
+      <button class="act" id="hres">🏆 My result <small>${STATIONS.filter(s=>isDone(s.id)).length}/6</small></button>
+      <button class="act sec" id="hwords">📒 Word list</button>
+      <span class="grow"></span>
+      <button class="linkbtn" id="hreset">Start again</button>
+    </div>
+  </section>`;
+  $$('.stn').forEach(b => b.onclick = () => go('#station='+b.dataset.go));
+  $('#hres').onclick = () => go('#final');
+  $('#hwords').onclick = openWords;
+  $('#hreset').onclick = askReset;
+  if(fresh){ P.fresh = null; saveP(); later(() => { confetti(50); snd('pop'); }, 250); }
+}
+
+/* =====================================================================
+   STATIONS
+   ===================================================================== */
+function openStation(id, o){
+  o = o || {};
+  closeOv();
+  const st = STATIONS[id-1];
+  if(!st){ showHome(); return; }
+  view = {name:'station', id};
+  setHeader(st.t, true, 'Station '+id+' of 6');
+  run = {id, st, pts:0, tok:0, locked:false};
+  app.innerHTML = shell(st, {club:id===6});
+  ({1:startMatch, 2:startWtw, 3:startStory, 4:startWho, 5:startDebate, 6:startClub})[id](o);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 1 · Word match ---------- */
+const PAIRC = [['#3C7DBF','#E6F0FA'],['#3F8A69','#E3F3EA'],['#C24555','#FBE7EA'],['#7A5BA8','#EFE9F7'],['#2B7A8C','#E1F1F4'],['#7D6A3A','#F1ECDF']];
+function buildRounds(){
+  return GROUPS.map(g => {
+    const out = [];
+    for(const w of shuffle(WORDS.filter(x => x.g === g.id))){
+      if(out.length >= 6) break;
+      if(out.some(o => clash(o.id, w.id))) continue;
+      out.push(w);
+    }
+    return {g, words:out};
+  });
+}
+function startMatch(){
+  run.rounds = buildRounds(); run.r = 0; run.done = 0; run.miss = new Set();
+  matchRound();
+}
+function matchRound(){
+  const rd = run.rounds[run.r];
+  run.sel = null; run.matched = 0; run.lock = false; run.tok++;
+  const en = shuffle(rd.words), de = shuffle(rd.words);
+  $('#stage').innerHTML = `<div class="card">
+    <div class="rounds">${GROUPS.map((g,i) => `<span class="rchip ${i<run.r?'fin':i===run.r?'cur':''}">${i<run.r?'✓':g.e} Round ${i+1} · ${esc(g.t)}</span>`).join('')}</div>
+    <div class="mgrid">
+      <div class="mcol"><div class="mhead">English</div>${en.map(w => `<button class="mc en" data-side="en" data-id="${w.id}"><span class="tag"></span><span>${esc(w.en)}</span></button>`).join('')}</div>
+      <div class="mcol"><div class="mhead">Deutsch</div>${de.map(w => `<button class="mc de" data-side="de" data-id="${w.id}"><span class="tag"></span><span>${esc(w.de)}</span></button>`).join('')}</div>
+    </div></div>`;
+  $$('.mc').forEach(b => b.onclick = () => matchTap(b));
+  setBar(run.done/18);
+}
+function matchTap(b){
+  if(!run || run.lock || b.classList.contains('done')) return;
+  const side = b.dataset.side, now = Date.now();
+  if(run.sel && run.sel.b === b){ if(now - run.sel.at < 350) return; b.classList.remove('sel'); run.sel = null; return; }
+  if(!run.sel || run.sel.side === side){
+    if(run.sel) run.sel.b.classList.remove('sel');
+    run.sel = {b, side, at:now}; b.classList.add('sel'); snd('tick'); return;
+  }
+  const a = run.sel; run.sel = null; a.b.classList.remove('sel');
+  const enB = side==='en' ? b : a.b, deB = side==='de' ? b : a.b, enId = enB.dataset.id;
+  if(enId === deB.dataset.id){
+    const k = run.matched++, c = PAIRC[k % PAIRC.length];
+    [enB, deB].forEach(x => { x.classList.add('done'); x.style.setProperty('--pc', c[0]); x.style.setProperty('--pcl', c[1]); x.querySelector('.tag').textContent = k+1; x.setAttribute('aria-disabled','true'); });
+    run.done++; setBar(run.done/18);
+    if(!run.miss.has(enId)) addPts(1, deB); else snd('pop');
+    if(run.matched === 6){
+      run.lock = true;
+      const r = run, t = r.tok;
+      later(() => { if(run !== r || r.tok !== t) return; r.r++; if(r.r < 3){ matchRound(); if(!ST) toast('Round '+(r.r+1)+' · '+GROUPS[r.r].t); } else finishStation(); }, 900);
+    }
+  } else {
+    run.miss.add(enId);
+    [enB, deB].forEach(x => reflow(x, 'bad')); snd('buzz');
+    later(() => [enB, deB].forEach(x => x.classList.remove('bad')), 520);
+  }
+}
+
+/* ---------- 2 · What's the word? ---------- */
+function slotsHtml(a){
+  let first = true;
+  return a.split(' ').map(w => `<span class="w">${Array.from(w).map(ch => { const h = first ? `<span class="slot hint">${esc(ch)}</span>` : `<span class="slot"></span>`; first = false; return h; }).join('')}</span>`).join('');
+}
+function startWtw(){
+  run.q = shuffle(WTW).map(it => ({it, rep:false})); run.pos = 0;
+  wtwItem();
+}
+function wtwItem(){
+  const {it, rep} = run.q[run.pos];
+  run.tok++; run.tries = 0; run.help = false; run.locked = false; run.lastWrong = null;
+  const parts = it.s.split('___');
+  $('#stage').innerHTML = `<div class="card wtw">
+    <div class="wtop"><span class="wlab">Explanation</span>${rep?'<span class="again">↻ once more</span>':''}<span class="cnt">${run.pos+1} / ${run.q.length}</span></div>
+    <p class="wex">“${esc(it.ex)}”</p>
+    <p class="wsent">${esc(parts[0])}<span class="slots" id="slots" aria-hidden="true">${slotsHtml(it.a)}</span>${esc(parts[1])}</p>
+    <div class="wrow">
+      <input id="win" class="winput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type the word …" aria-label="Your answer">
+      <button class="act go" id="wchk">Check</button>
+      <button class="act sec small" id="whelp">💡 Show letters</button>
+    </div>
+    <div class="tiles" id="tiles" hidden></div>
+    ${frow()}
+  </div>`;
+  const inp = $('#win');
+  inp.addEventListener('input', wtwPaint);
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); wtwCheck(); } });
+  $('#wchk').onclick = wtwCheck;
+  $('#whelp').onclick = wtwHelp;
+  setBar(run.pos / run.q.length);
+}
+function wtwChars(v){ return Array.from(String(v).replace(/[‘’]/g,"'").replace(/\s+/g,'')); }
+function wtwPaint(){
+  const it = run.q[run.pos].it, v = wtwChars($('#win').value);
+  $$('#slots .slot').forEach((s, i) => {
+    if(i < v.length){ s.textContent = v[i]; s.className = 'slot fill'; }
+    else { s.textContent = i===0 ? Array.from(it.a)[0] : ''; s.className = 'slot'+(i===0?' hint':''); }
+  });
+  // mark used letter tiles
+  const left = v.map(c => fold(c));
+  $$('#tiles .tile[data-ch]').forEach(t => {
+    const k = left.indexOf(fold(t.dataset.ch));
+    if(k >= 0){ left.splice(k,1); t.classList.add('used'); } else t.classList.remove('used');
+  });
+}
+function wtwHelp(){
+  if(run.locked) return;
+  const it = run.q[run.pos].it, tiles = $('#tiles');
+  run.help = true; $('#whelp').disabled = true;
+  const letters = shuffle(Array.from(it.a.replace(/ /g,'')));
+  tiles.innerHTML = letters.map(ch => `<button class="tile" data-ch="${esc(ch)}">${esc(ch)}</button>`).join('')
+    + (it.a.includes(' ') ? `<button class="tile ctl" data-sp="1">space</button>` : '')
+    + `<button class="tile ctl" data-bk="1" aria-label="Delete">⌫</button>`;
+  tiles.hidden = false;
+  $$('.tile', tiles).forEach(t => t.onclick = () => {
+    if(run.locked) return;
+    const inp = $('#win');
+    if(t.dataset.bk) inp.value = inp.value.slice(0, -1);
+    else if(t.dataset.sp) inp.value += ' ';
+    else if(!t.classList.contains('used')) inp.value += t.dataset.ch;
+    snd('tick'); wtwPaint();
+  });
+  wtwPaint();
+}
+function wtwSolved(kind){
+  const it = run.q[run.pos].it;
+  const sl = $('#slots');
+  const letters = Array.from(it.a.replace(/ /g,''));
+  $$('.slot', sl).forEach((s,i) => { s.textContent = letters[i] || ''; s.className = 'slot'; });
+  sl.classList.add(kind);
+}
+function wtwCheck(){
+  if(!run || run.locked) return;
+  const inp = $('#win'), v = inp.value, cur = run.q[run.pos], it = cur.it, w = wordById(it.w);
+  if(!fold(v)){ reflow(inp, 'bad'); return; }
+  if(run.lastWrong === fold(v)){ reflow(inp, 'bad'); return; }   // same wrong text again (e.g. double tap) → no extra try
+  if(isRight(v, it)){
+    run.locked = true;
+    const p = cur.rep ? 0 : (run.tries === 0 && !run.help ? 2 : 1);
+    wtwSolved('ok'); inp.classList.add('ok'); inp.blur && inp.blur();
+    if(p) addPts(p, $('#wchk')); else snd('ding');
+    fb('ok', `${pick(PRAISE)} <b>${esc(it.a)}</b> = ${esc(w.de)}${p===1?' <span class="de">(+1 – with help or on the second try)</span>':''}`);
+    setBar((run.pos+1) / run.q.length);
+    advance(wtwNext, 1700);
+  } else {
+    run.tries++; run.lastWrong = fold(v); snd('buzz'); reflow(inp, 'bad');
+    if(run.tries >= 2){
+      run.locked = true; wtwSolved('bad');
+      fb('bad', `The word is <b>${esc(it.a)}</b> (${esc(w.de)}).${cur.rep ? '' : ' <span class="de">Es kommt am Ende noch einmal.</span>'}`);
+      if(!cur.rep) run.q.push({it, rep:true});
+      setBar((run.pos+1) / run.q.length);
+      showNext(wtwNext);
+    } else {
+      fb('bad', `Not quite – try again.${run.help ? '' : ' Tip: tap <b>💡 Show letters</b>.'} <span class="de">Noch nicht – versuch es noch einmal.</span>`);
+    }
+  }
+}
+function wtwNext(){ run.pos++; if(run.pos < run.q.length) wtwItem(); else finishStation(); }
+
+/* ---------- 3 · The story in short ---------- */
+function startStory(o){
+  run.parts = STORY.map(p => { const s = parseStory(p), n = s.ans.length;
+    return Object.assign(s, {order:shuffle(s.bank.map((w,i) => i)), fill:Array(n).fill(null), ok:Array(n).fill(false), bad:Array(n).fill(false), tries:Array(n).fill(0), act:0}); });
+  run.part = o && o.part > 1 && o.part <= STORY.length ? o.part - 1 : 0;   // #station=3&part=N (direct link)
+  storyPart();
+}
+function storyPart(){
+  const p = run.parts[run.part], last = run.part === run.parts.length-1;
+  run.tok++; run.locked = false;
+  $('#stage').innerHTML = `<div class="card story">
+    <div class="ptitle"><span class="pn">Part ${run.part+1} of ${run.parts.length}</span><h3>${esc(p.t)}</h3>
+      <span class="parts">${run.parts.map((x,i) => `<i class="${i<run.part?'fin':i===run.part?'cur':''}"></i>`).join('')}</span></div>
+    <p class="stext">${p.segs.map((s,i) => i%2 ? `<button class="gap" data-g="${(i-1)/2}" aria-label="Gap ${(i+1)/2}"></button>` : esc(s)).join('')}</p>
+    <div class="bank" id="bank" aria-label="Word bank">${p.order.map(i => `<button class="chip" data-i="${i}" data-w="${esc(p.bank[i])}">${esc(p.bank[i])}</button>`).join('')}</div>
+    <div class="frow"><div class="fb" id="fb" aria-live="polite"></div>
+      <div class="acts"><button class="act go" id="schk" disabled>Check</button></div>
+      <div class="acts" id="nextRow" hidden><button class="act" id="nx">${last ? 'Finish ✓' : 'Next part →'}</button></div></div>
+  </div>`;
+  $$('.gap').forEach(g => g.onclick = () => storyGap(+g.dataset.g));
+  $$('#bank .chip').forEach(c => c.onclick = () => storyChip(+c.dataset.i));
+  $('#schk').onclick = storyCheck;
+  storyPaint();
+}
+function storyPaint(){
+  const p = run.parts[run.part];
+  $$('.gap').forEach(el => {
+    const g = +el.dataset.g, bi = p.fill[g];
+    let c = 'gap';
+    if(p.ok[g]) c += ' ok'; else if(p.bad[g]) c += ' bad'; else if(bi != null) c += ' fill'; else if(g === p.act) c += ' act';
+    el.className = c;
+    el.textContent = bi != null ? p.bank[bi] : String(g+1);
+    el.disabled = p.ok[g];
+  });
+  const used = new Set(p.fill.filter(x => x != null));
+  $$('#bank .chip').forEach(c => { const u = used.has(+c.dataset.i); c.classList.toggle('used', u); c.disabled = u; });
+  const chk = $('#schk'); if(chk){ chk.disabled = p.fill.some(x => x == null) || p.ok.every(Boolean); chk.parentNode.hidden = p.ok.every(Boolean); }
+  const okN = run.parts.reduce((n,x) => n + x.ok.filter(Boolean).length, 0);
+  setBar(okN / STORY_GAPS);
+}
+function nextEmpty(p, from){
+  const n = p.fill.length;
+  for(let k=1;k<=n;k++){ const g = (from + k) % n; if(p.fill[g] == null && !p.ok[g]) return g; }
+  return -1;
+}
+function storyChip(i){
+  if(!run || run.locked) return;
+  const p = run.parts[run.part];
+  if(p.fill.includes(i)) return;
+  let g = p.act;
+  if(g < 0 || p.ok[g]) g = nextEmpty(p, -1);
+  if(g < 0) return;
+  p.fill[g] = i; p.act = nextEmpty(p, g);
+  snd('tick'); storyPaint();
+}
+function storyGap(g){
+  if(!run || run.locked) return;
+  const p = run.parts[run.part];
+  if(p.ok[g]) return;
+  if(p.fill[g] != null) p.fill[g] = null;
+  p.act = g; snd('tick'); storyPaint();
+}
+function storyCheck(){
+  if(!run || run.locked) return;
+  const p = run.parts[run.part];
+  if(p.fill.some(x => x == null)) return;
+  let gained = 0, wrong = 0;
+  p.ans.forEach((a, g) => {
+    if(p.ok[g]) return;
+    if(p.bank[p.fill[g]] === a){ p.ok[g] = true; if(!p.tries[g]) gained++; }
+    else { p.tries[g]++; p.bad[g] = true; wrong++; }
+  });
+  storyPaint();
+  if(gained) addPts(gained, $('#schk'));
+  if(!wrong){
+    if(!gained) snd('ding');
+    const last = run.part === run.parts.length-1;
+    fb('ok', `${pick(PRAISE)} Part ${run.part+1} is complete.`);
+    $('#bank').classList.add('solved');
+    run.locked = true;
+    showNext(() => { run.part++; if(run.part < run.parts.length) storyPart(); else finishStation(); }, last ? 'Finish ✓' : 'Next part →');
+  } else {
+    snd('buzz');
+    fb('bad', `${wrong===1 ? 'One gap is' : wrong+' gaps are'} not right yet. The words jump back – try again! <span class="de">Die falschen Wörter springen zurück.</span>`);
+    run.locked = true;
+    const r = run, t = r.tok;
+    later(() => {
+      if(run !== r || r.tok !== t) return;
+      p.ans.forEach((a, g) => { if(p.bad[g]){ p.bad[g] = false; p.fill[g] = null; } });
+      p.act = nextEmpty(p, -1); r.locked = false; storyPaint();
+    }, 1200);
+  }
+}
+
+/* ---------- 4 · Who says it? ---------- */
+function startWho(){ run.q = shuffle(WHO).map(it => ({it, rep:false})); run.pos = 0; whoItem(); }
+function whoItem(){
+  const {it, rep} = run.q[run.pos];
+  run.tok++; run.locked = false;
+  $('#stage').innerHTML = `<div class="card who">
+    <div class="wtop"><span class="wlab">Who says it?</span>${rep?'<span class="again">↻ once more</span>':''}<span class="cnt">${run.pos+1} / ${run.q.length}</span></div>
+    <div class="bubble">“${esc(it.t)}”</div>
+    <div class="spk">${SPEAKERS.map(s => `<button class="sp" data-s="${s.id}" style="--c:${s.c}"><span class="av" aria-hidden="true">${s.ini}</span><span><b>${esc(s.name)}</b><small>${esc(s.role)}</small></span></button>`).join('')}</div>
+    ${frow()}
+  </div>`;
+  $$('.sp').forEach(b => b.onclick = () => whoTap(b));
+  setBar(run.pos / run.q.length);
+}
+function whoTap(b){
+  if(!run || run.locked) return;
+  run.locked = true;
+  const cur = run.q[run.pos], it = cur.it, sp = SPEAKERS.find(s => s.id === it.s);
+  $$('.sp').forEach(x => { if(x !== b && x.dataset.s !== it.s) x.classList.add('dim'); });
+  setBar((run.pos+1) / run.q.length);
+  if(b.dataset.s === it.s){
+    b.classList.add('ok');
+    if(!cur.rep) addPts(1, b); else snd('ding');
+    fb('ok', `${pick(PRAISE)} It’s <b>${esc(sp.name)}</b>. ${esc(it.why)}`);
+    advance(whoNext, 1700);
+  } else {
+    b.classList.add('bad'); $(`.sp[data-s="${it.s}"]`).classList.add('ok'); snd('buzz');
+    fb('bad', `It’s <b>${esc(sp.name)}</b>. ${esc(it.why)}${cur.rep ? '' : ' <span class="de">Kommt am Ende noch einmal.</span>'}`);
+    if(!cur.rep) run.q.push({it, rep:true});
+    showNext(whoNext);
+  }
+}
+function whoNext(){ run.pos++; if(run.pos < run.q.length) whoItem(); else finishStation(); }
+
+/* ---------- 5 · Debate phrases ---------- */
+function startDebate(o){
+  run.bins = {p:[], a:[], d:[]};
+  if(o.part === 2){ run.phase = 2; reactStart(); return; }
+  if(o.intro){ run.phase = 2; reactIntro(); return; }
+  run.phase = 1; run.q = shuffle(SORT).map(it => ({it, rep:false})); run.pos = 0;
+  sortItem();
+}
+function stackHtml(id){
+  const a = run.bins[id], show = a.slice(-3);
+  return (a.length > 3 ? `<span>+ ${a.length-3} more</span>` : '') + show.map(t => `<span>${esc(t)}</span>`).join('');
+}
+function sortItem(){
+  const {it, rep} = run.q[run.pos];
+  run.tok++; run.locked = false;
+  setIns(STATIONS[4].ins, STATIONS[4].insDe);
+  $('#stage').innerHTML = `<div class="card sort">
+    <div class="wtop"><span class="wlab">Part 1 · Sort the phrases</span>${rep?'<span class="again">↻ once more</span>':''}<span class="cnt">${run.pos+1} / ${run.q.length}</span></div>
+    <div class="phrase" id="phr">${esc(it.t)}</div>
+    <div class="bins">${BINS.map(b => `<button class="bin ${b.id}" data-b="${b.id}">
+      <span class="bh"><span class="e" aria-hidden="true">${b.e}</span><span>${esc(b.t)}<small>${esc(b.h)}</small></span><span class="n">${run.bins[b.id].length}</span></span>
+      <span class="stack">${stackHtml(b.id)}</span></button>`).join('')}</div>
+    ${frow()}
+  </div>`;
+  $$('.bin').forEach(b => b.onclick = () => sortTap(b));
+  setBar(run.pos / (run.q.length + REACT.length));
+}
+function flyTo(el, target){
+  if(FAST || REDUCED || !el || !target) return;
+  const a = el.getBoundingClientRect(), b = target.getBoundingClientRect();
+  el.style.transform = `translate(${(b.left+b.width/2)-(a.left+a.width/2)}px, ${(b.top+b.height/2)-(a.top+a.height/2)}px) scale(.25)`;
+  el.style.opacity = '0';
+}
+function sortTap(btn){
+  if(!run || run.locked) return;
+  run.locked = true;
+  const cur = run.q[run.pos], it = cur.it, bin = BINS.find(b => b.id === it.b);
+  setBar((run.pos+1) / (run.q.length + REACT.length));
+  if(btn.dataset.b === it.b){
+    flyTo($('#phr'), btn);
+    run.bins[it.b].push(it.t);
+    btn.classList.add('glow'); $('.n', btn).textContent = run.bins[it.b].length;
+    const s = $('.stack', btn); s.innerHTML = stackHtml(it.b); const lastSpan = s.lastElementChild; if(lastSpan) lastSpan.classList.add('new');
+    if(!cur.rep) addPts(1, btn); else snd('ding');
+    fb('ok', `${pick(PRAISE)} This phrase is for <b>${esc(bin.t.toLowerCase())}</b>. ${esc(it.n || bin.h)}`);
+    advance(sortNext, 1100);
+  } else {
+    reflow($('#phr'), 'bad'); btn.classList.add('bad'); $(`.bin[data-b="${it.b}"]`).classList.add('want'); snd('buzz');
+    fb('bad', `This phrase is for <b>${esc(bin.t.toLowerCase())}</b>. ${esc(it.n || bin.h)} <span class="de">${esc(bin.de)}${cur.rep ? '' : ' · kommt am Ende noch einmal'}</span>`);
+    if(!cur.rep) run.q.push({it, rep:true});
+    showNext(sortNext);
+  }
+}
+function sortNext(){ run.pos++; if(run.pos < run.q.length) sortItem(); else { run.phase = 2; reactIntro(); } }
+function reactIntro(){
+  run.tok++; run.locked = false;
+  setIns('Part 2: Choose a good reaction.', 'Teil 2: Wähle eine gute Reaktion.');
+  $('#stage').innerHTML = `<div class="card intro">
+    <svg class="zz" viewBox="0 0 400 170" role="img" aria-label="Zigzag debate: PRO and CON take turns">
+      <text x="8" y="34" fill="#1F5A3F">PRO</text><text x="8" y="146" fill="#7E2433">CON</text>
+      <polyline class="line" points="90,40 140,128 200,40 250,128 310,40 360,128"/>
+      ${[90,200,310].map(x => `<circle cx="${x}" cy="30" r="17" fill="#3F8A69"/><text x="${x}" y="35" text-anchor="middle" fill="#fff" font-size="14">🙂</text>`).join('')}
+      ${[140,250,360].map(x => `<circle cx="${x}" cy="138" r="17" fill="#C24555"/><text x="${x}" y="143" text-anchor="middle" fill="#fff" font-size="14">🙂</text>`).join('')}
+    </svg>
+    <h3>Part 2 · Choose a good reaction</h3>
+    <p>In a zigzag debate, you <b>react to the other side first</b> – then you give your own argument.</p>
+    <ul class="rules"><li>✓ polite</li><li>✓ the phrase fits the idea</li><li>✓ it gives a reason</li></ul>
+    <p class="de">Erst auf das Argument der anderen Seite eingehen, dann das eigene Argument. Immer höflich bleiben!</p>
+    <button class="act go" id="rgo">Let’s go →</button>
+  </div>`;
+  $('#rgo').onclick = reactStart;
+  setBar(SORT.length / (SORT.length + REACT.length));
+}
+function reactStart(){
+  run.phase = 3; run.q = shuffle(REACT).map(it => ({it, rep:false})); run.pos = 0;
+  reactItem();
+}
+function reactItem(){
+  const {it, rep} = run.q[run.pos];
+  run.tok++; run.locked = false;
+  setIns('Choose the best reaction: polite, it fits, it gives a reason.', 'Wähle die beste Reaktion.');
+  const opts = shuffle(it.o);
+  $('#stage').innerHTML = `<div class="card react">
+    <div class="wtop"><span class="topic">${esc(it.tag)}</span>${it.side ? `<span class="side-tag ${it.side}">${it.side} SIDE</span>` : ''}${rep?'<span class="again">↻ once more</span>':''}<span class="cnt">${run.pos+1} / ${run.q.length}</span></div>
+    <div class="bubble sm"><span class="who">Someone in the debate says:</span>“${esc(it.s)}”</div>
+    <p class="q">Which reaction is best?</p>
+    <div class="opts">${opts.map((o,i) => `<button class="opt" data-k="${o.k}"><span class="k">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+    ${frow()}
+  </div>`;
+  $$('.opt').forEach(b => b.onclick = () => reactTap(b));
+  setBar((SORT.length + run.pos) / (SORT.length + run.q.length));
+}
+function reactTap(b){
+  if(!run || run.locked) return;
+  run.locked = true;
+  const cur = run.q[run.pos], k = b.dataset.k;
+  setBar((SORT.length + run.pos + 1) / (SORT.length + run.q.length));
+  $$('.opt').forEach(x => { if(x !== b && x.dataset.k !== 'ok') x.classList.add('dim'); });
+  if(k === 'ok'){
+    b.classList.add('ok');
+    if(!cur.rep) addPts(1, b); else snd('ding');
+    fb('ok', `${esc(RFB.ok[0])} <span class="de">${esc(RFB.ok[1])}</span>`);
+    advance(reactNext, 2400);
+  } else {
+    b.classList.add('bad'); $('.opt[data-k="ok"]').classList.add('ok'); snd('buzz');
+    fb('bad', `${esc(RFB[k][0])} <span class="de">${esc(RFB[k][1])}${cur.rep ? '' : ' · kommt am Ende noch einmal'}</span>`);
+    if(!cur.rep) run.q.push({it:cur.it, rep:true});
+    showNext(reactNext);
+  }
+}
+function reactNext(){ run.pos++; if(run.pos < run.q.length) reactItem(); else finishStation(); }
+
+/* ---------- 6 · Club finder (no auto grading) ---------- */
+const countWords = t => (String(t).trim().match(/[A-Za-zÀ-ÿ0-9’'-]+/g) || []).length;
+function clubCopyText(c){
+  c = c || loadClub();
+  return 'Oak Grove Words – Club finder' + (c.name.trim() ? '\nName: ' + c.name.trim() : '') + '\n\n' + c.text.trim();
+}
+function startClub(){
+  const C = run.club = loadClub();
+  $('#stage').innerHTML = `<div class="cf">
+    <div class="card cf-a">
+      <p class="lbl"><span class="num">1</span> Choose a club <i>Wähle einen Club</i></p>
+      <div class="clubs">${CLUBS.map(c => `<button class="club${C.club===c.id?' on':''}" data-c="${c.id}"><span class="e" aria-hidden="true">${c.e}</span>${esc(c.name)}</button>`).join('')}</div>
+      <p class="lbl"><span class="num">2</span> Write 5–8 sentences <i>Tippe auf Satzanfänge und Wörter rechts</i></p>
+      <textarea id="ctext" placeholder="Example: I would join the Debate Club because I like discussing current topics. What’s more, …" aria-label="Your text">${esc(C.text)}</textarea>
+      <div class="crow"><span class="wc" id="wc">0 words</span><input id="cname" placeholder="Your name (optional)" value="${esc(C.name)}" autocomplete="off" aria-label="Your name"><button class="act sec small" id="ccopy">📋 Copy text</button></div>
+    </div>
+    <div class="card cf-b">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="st">Starters</button><button class="tab" data-tab="wd">Useful words</button><button class="tab" data-tab="id">Club ideas</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+    </div>
+    <div class="card cf-c">
+      <div class="chead"><p class="lbl"><span class="num">3</span> Check your text <i>Hake ab, was du geschafft hast.</i></p><button class="act go" id="cdone">✓ I’m done</button></div>
+      <div class="checks">${CHECKS.map((c,i) => `<button class="ck${C.checks.includes(i)?' on':''}" data-k="${i}" role="checkbox" aria-checked="${C.checks.includes(i)}"><span class="bx">✓</span><span>${esc(c[0])}</span></button>`).join('')}</div>
+    </div>
+  </div>`;
+  const ta = $('#ctext');
+  run.caret = ta.value.length;
+  const keep = () => { run.caret = ta.selectionStart; };
+  ['keyup','click','select','blur'].forEach(ev => ta.addEventListener(ev, keep));
+  ta.addEventListener('input', () => { C.text = ta.value; keep(); saveClub(C); clubPaint(); });
+  $('#cname').addEventListener('input', e => { C.name = e.target.value; saveClub(C); });
+  $$('.club').forEach(b => b.onclick = () => clubPick(b.dataset.c));
+  $$('.tab').forEach(b => b.onclick = () => { C.tab = b.dataset.tab; saveClub(C); clubTabs(); });
+  $$('.ck').forEach(b => b.onclick = () => { const k = +b.dataset.k, i = C.checks.indexOf(k); if(i<0) C.checks.push(k); else C.checks.splice(i,1); saveClub(C); snd('tick'); clubPaint(); });
+  $('#ccopy').onclick = clubCopy;
+  $('#cdone').onclick = () => { if(!$('#cdone').disabled) finishStation(); };
+  clubTabs(); clubPaint();
+}
+function clubTabs(){
+  const C = run.club, body = $('#tabbody');
+  $$('.tab').forEach(t => { t.classList.toggle('on', t.dataset.tab === C.tab); t.setAttribute('aria-selected', t.dataset.tab === C.tab); });
+  if(C.tab === 'wd') body.innerHTML = `<div class="chips">${USEFUL.map(w => `<button class="sc w" data-ins="${esc(w)} ">${esc(w)}</button>`).join('')}</div>`;
+  else if(C.tab === 'id') body.innerHTML = `<div class="ideas">${CLUBS.map(c => `<div class="${C.club===c.id?'on':''}"><b>${c.e} ${esc(c.name)} <span class="de">(${esc(c.who)})</span></b>${c.ideas.map(esc).join(' · ')}</div>`).join('')}</div>`;
+  else body.innerHTML = `<div class="chips">${STARTERS.map(s => `<button class="sc" data-ins="${esc(s[1])}">${esc(s[0])}</button>`).join('')}</div>`;
+  $$('[data-ins]', body).forEach(b => b.onclick = () => clubInsert(b.dataset.ins));
+}
+function clubInsert(txt){
+  const ta = $('#ctext'), C = run.club, v = ta.value;
+  let pos = Math.min(run.caret == null ? v.length : run.caret, v.length);
+  const before = v.slice(0, pos), after = v.slice(pos);
+  const sep = before && !/\s$/.test(before) ? ' ' : '';
+  ta.value = before + sep + txt + after;
+  pos = (before + sep + txt).length;
+  run.caret = pos;
+  try{ ta.focus({preventScroll:true}); ta.setSelectionRange(pos, pos); }catch(e){}
+  C.text = ta.value; saveClub(C); snd('tick'); clubPaint();
+}
+function clubPick(id){
+  const C = run.club, c = CLUBS.find(x => x.id === id);
+  C.club = id; saveClub(C);
+  $$('.club').forEach(b => b.classList.toggle('on', b.dataset.c === id));
+  if(!C.text.trim()){ $('#ctext').value = ''; run.caret = 0; clubInsert(c.start); }
+  else snd('tick');
+  if(C.tab === 'id') clubTabs();
+}
+function clubPaint(){
+  const C = run.club, n = countWords(C.text);
+  $('#wc').textContent = n + (n===1 ? ' word' : ' words');
+  const top = $('#wcTop'); if(top) top.textContent = n;
+  $$('.ck').forEach(b => { const on = C.checks.includes(+b.dataset.k); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  $('#cdone').disabled = !(n > 0 && CHECKS.every((c,i) => C.checks.includes(i)));
+  setBar(C.checks.length / CHECKS.length);
+}
+function clubCopy(){
+  const txt = clubCopyText(run.club);
+  if(!run.club.text.trim()){ toast('Write your text first ✍️'); return; }
+  const done = () => { toast('Copied ✓ Now paste it where your teacher wants it.'); snd('pop'); };
+  const fallback = () => {
+    const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly',''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    t.remove(); ok ? done() : toast('Copy didn’t work – select the text and copy it by hand.');
+  };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+}
+
+/* ---------- result ---------- */
+function finishStation(){
+  const id = run.id, st = run.st, max = MAX[id], pts = id===6 ? 0 : run.pts;
+  const stars = starsFor(pts, max), prev = P.st[id] || {}, first = !prev.done;
+  P.st[id] = {done:true, best:Math.max(prev.best||0, pts), stars:Math.max(prev.stars||0, stars), last:pts};
+  if(first) P.fresh = id;
+  saveP(); updatePill(true);
+  run.tok++; run.locked = true; run.finished = true; setBar(1);
+  const nextSt = STATIONS.find(s => s.id > id && !isDone(s.id)) || STATIONS.find(s => !isDone(s.id));
+  const msg = stars===3 ? 'Excellent – you really know this!' : stars===2 ? 'Well done! Try again for three stars.' : 'Good effort! Practice this station again.';
+  $('#stage').innerHTML = `<div class="card result">
+    <div class="bigstk" style="--c:${st.c};--r:${ROT[id-1]}deg"><span class="em">${st.e}</span><span class="lb">${esc(st.stk)}</span></div>
+    <h2>${first ? 'Sticker unlocked!' : 'Station complete!'}</h2>
+    ${id===6 ? `<p class="score">Your text is saved on this iPad. <b>Copy it</b> and send it to your teacher.</p><p class="de">Dein Text bleibt auf diesem iPad gespeichert.</p>`
+      : `<div class="stars3" aria-label="${stars} of 3 stars">${[1,2,3].map(i => `<i class="${i<=stars?'on':''}" style="--d:${250+i*220}ms">★</i>`).join('')}</div>
+         <p class="score">You got <b>${pts}</b> of ${max} points.</p><p>${msg}</p>`}
+    <div class="acts center">
+      <button class="act go" id="rhome">Back to the stations</button>
+      <button class="act sec" id="ragain">↻ ${id===6 ? 'Edit my text' : 'Try again'}</button>
+      ${nextSt && nextSt.id !== id ? `<button class="act sec" id="rnext">Next: ${esc(nextSt.t)} →</button>` : ''}
+    </div>
+  </div>`;
+  $$('.result .act').forEach(guard);
+  $('#rhome').onclick = () => go('#home');
+  $('#ragain').onclick = () => openStation(id);
+  if($('#rnext')) $('#rnext').onclick = () => go('#station='+nextSt.id);
+  confetti(first ? 90 : 50); snd('fanfare');
+}
+
+/* ---------- final ---------- */
+function showFinal(){
+  closeOv();
+  view = {name:'final'}; run = null;
+  setHeader('My result', true);
+  const all = STATIONS.every(s => isDone(s.id)), name = store.get('name') || '';
+  const d = new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  app.innerHTML = `<section class="final"><div class="card">
+    <div class="fin-h"><div class="grow"><p class="eyebrow">Oak Grove Words · ${esc(d)}</p><h1>${all ? 'All done – great work! 🎉' : 'Your progress'}</h1>
+      <p class="de">${all ? 'Zeig diese Seite deiner Lehrkraft (oder mach einen Screenshot).' : 'Noch nicht alle Stationen fertig – weiter geht’s!'}</p></div>
+      <label class="namef">Your name<input id="fname" value="${esc(name)}" placeholder="Name" autocomplete="off"></label></div>
+    <div class="fin-b">
+      ${lockerHtml(null)}
+      <div>
+        <table class="ftab">${STATIONS.map(s => { const x = P.st[s.id];
+          return `<tr class="${x&&x.done?'':'todo'}"><td>${s.e} ${esc(s.t)}</td><td>${x&&x.done ? (s.id===6 ? '✓ text written' : starsHtml(x.stars)) : 'not done yet'}</td><td class="r">${s.id===6 ? '' : (x&&x.done ? x.best : 0)+' / '+MAX[s.id]}</td></tr>`; }).join('')}</table>
+        <div class="total">⭐ <b id="ftotal">${totalPts()}</b> / ${TOTAL_MAX} points</div>
+      </div>
+    </div>
+    <div class="acts"><button class="act go" id="fhome">Back to the stations</button><button class="act sec" id="freset">Start again</button></div>
+  </div></section>`;
+  $('#fname').addEventListener('input', e => store.set('name', e.target.value));
+  $('#fhome').onclick = () => go('#home');
+  $('#freset').onclick = askReset;
+  if(all) later(() => confetti(80), 200);
+}
+
+/* ---------- overlays ---------- */
+function openOv(html){ const ov = $('#ov'); ov.innerHTML = html; ov.hidden = false; ov.onclick = e => { if(e.target === ov) closeOv(); }; }
+function closeOv(){ const ov = $('#ov'); if(ov){ ov.hidden = true; ov.innerHTML = ''; } }
+function openWords(){
+  openOv(`<div class="panel" role="dialog" aria-label="Word list"><div class="ph"><h3>📒 Word list</h3><button class="tb" id="ovx">Close ✕</button></div>
+    <div class="pb wl">${GROUPS.map(g => `<h4>${g.e} ${esc(g.t)}</h4><table>${WORDS.filter(w => w.g === g.id).map(w => `<tr><td>${esc(w.en)}</td><td>${esc(w.de)}</td><td>${esc(w.ex)}</td></tr>`).join('')}</table>`).join('')}</div></div>`);
+  $('#ovx').onclick = closeOv;
+}
+function askReset(){
+  openOv(`<div class="panel sm" role="dialog" aria-label="Start again"><h3>Start again?</h3>
+    <p>All points, stars and stickers on this iPad will be deleted – and your Club finder text too.</p>
+    <p class="de">Alles auf diesem iPad wird gelöscht.</p>
+    <div class="acts"><button class="act danger" id="rsYes">Yes, delete everything</button><button class="act sec" id="rsNo">Cancel</button></div></div>`);
+  $('#rsYes').onclick = () => { doReset(); closeOv(); go('#home'); toast('Everything is reset. Good luck! 🍀'); };
+  $('#rsNo').onclick = closeOv;
+}
+function doReset(){ store.del('progress'); store.del('club'); store.del('name'); P = {st:{}, fresh:null}; updatePill(false); }
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+function parseHash(h){
+  h = String(h || '').replace(/^#/, '');
+  const m = /^station=(\d)/.exec(h);
+  if(m){ const part = /(?:^|&)part=(\d)/.exec(h); return {name:'station', id:+m[1], part:part ? +part[1] : 1, intro:/(?:^|&)intro\b/.test(h)}; }
+  if(/^final/.test(h)) return {name:'final'};
+  if(/^words/.test(h)) return {name:'words'};
+  return {name:'home'};
+}
+function route(){
+  if(/^#selftest/.test(location.hash)) return;
+  const r = parseHash(location.hash);
+  if(r.name === 'station') openStation(r.id, {part:r.part, intro:r.intro});
+  else if(r.name === 'final') showFinal();
+  else { showHome(); if(r.name === 'words') openWords(); }
+}
+function go(hash){ if(location.hash === hash) route(); else location.hash = hash; }
+window.addEventListener('hashchange', route);
+$('#backBtn').onclick = () => go('#home');
+$('#wordsBtn').onclick = openWords;
+$('#sndBtn').onclick = () => { SOUND = !SOUND; store.set('sound', SOUND ? 'on' : 'off'); $('#sndBtn').textContent = SOUND ? '🔊' : '🔇'; if(SOUND) snd('pop'); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeOv(); });
+
+/* ---------- demo states for screenshots (#…&demo=…) – never touch real storage ---------- */
+function demo(kind){
+  const r = parseHash(location.hash);
+  if(kind === 'progress'){ [1,2,3,4].forEach(i => P.st[i] = {done:true, best:Math.round(MAX[i]*(i===2?.75:.95)), stars:i===2?2:3}); P.fresh = 4; saveP(); route(); return; }
+  if(kind === 'all'){ STATIONS.forEach(s => P.st[s.id] = {done:true, best:Math.round(MAX[s.id]*.9), stars:3}); saveP(); route(); return; }
+  if(r.name !== 'station') return;
+  const id = r.id;
+  if(kind === 'done'){ run.pts = Math.round(MAX[id]*.8); finishStation(); return; }
+  if(id === 1){ const ens = $$('.mc.en'); ens.slice(0,2).forEach(e => { e.click(); $(`.mc.de[data-id="${e.dataset.id}"]`).click(); }); ens[2].click(); }
+  if(id === 2){ const it = run.q[0].it; if(kind === 'bad'){ $('#whelp').click(); $('#win').value = 'xyz'; $('#wchk').click(); } else { $('#win').value = it.a; wtwPaint(); $('#wchk').click(); } }
+  if(id === 3){ const p = run.parts[run.part]; p.ans.forEach((a,i) => { const w = kind === 'bad' && i < 2 ? p.ans[1-i] : a; storyChip(p.bank.indexOf(w)); }); if(kind !== 'fill') $('#schk').click(); }
+  if(id === 4){ const it = run.q[0].it; $(`.sp${kind === 'bad' ? ':not([data-s="'+it.s+'"])' : '[data-s="'+it.s+'"]'}`).click(); }
+  if(id === 5){ if(run.phase === 1){ const it = run.q[0].it; $(`.bin${kind === 'bad' ? ':not([data-b="'+it.b+'"])' : '[data-b="'+it.b+'"]'}`).click(); } else if(run.q){ $(`.opt${kind === 'bad' ? ':not([data-k="ok"])' : '[data-k="ok"]'}`).click(); } }
+  if(id === 6){ const ta = $('#ctext'); ta.value = 'I would join the Yearbook Club because I love taking photos and I want to be part of all the big school events. What’s more, teamwork is important to me. I wouldn’t join the cheerleading team because I’m not very athletic and the practice is tough. '; ta.dispatchEvent(new Event('input')); [0,1,2,3].forEach(i => $(`.ck[data-k="${i}"]`).click()); clubPick('yb'); }
+}
+
+/* =====================================================================
+   SELFTEST  (#selftest)
+   ===================================================================== */
+async function selftest(){
+  ST = true; FAST = true; mem = {}; P = loadP();
+  const out = [], sec = [];
+  let n = 0, fails = 0;
+  const ok = (c, m) => { n++; if(!c){ fails++; out.push('✗ ' + m); } return c; };
+  const note = s => sec.push('· ' + s);
+  const flush = () => new Promise(r => setTimeout(r, 0));
+  const click = el => { if(!el) throw new Error('element missing'); el.click(); };
+  const type = (el, v) => { el.value = v; el.dispatchEvent(new Event('input')); };
+  const variant = a => '  ' + a.toUpperCase().replace(/'/g, '’').replace(/ /g, '  ') + '. ';
+  try{
+    /* ---- data: words ---- */
+    ok(uniq(WORDS.map(w => w.id)), 'word ids unique');
+    ok(uniq(WORDS.map(w => fold(w.en))), 'English words unique');
+    ok(WORDS.every(w => w.en && w.de && w.ex && GROUPS.some(g => g.id === w.g)), 'every word has EN, DE, explanation, group');
+    GROUPS.forEach(g => { const ws = WORDS.filter(w => w.g === g.id); ok(ws.length >= 8, g.id + ' has ≥ 8 words'); ok(uniq(ws.map(w => fold(w.de))), 'German unique in ' + g.id); });
+    ok(CLASH.every(([a,b]) => wordById(a) && wordById(b)), 'clash ids exist');
+    ['the right to bear arms','the Second Amendment','the Constitution','household','to own','property','injured','incident','to demand','stricter gun laws','pro-gun organization','metal detector','CCTV','shooter drill','counter-protester']
+      .forEach(e => ok(WORDS.some(w => w.en === e), 'Across-cultures word in list: ' + e));
+    let rb = true;
+    for(let k = 0; k < 60; k++){ const rs = buildRounds();
+      rb = rb && rs.length === 3 && rs.every((r,i) => r.words.length === 6 && r.words.every(w => w.g === GROUPS[i].id) && uniq(r.words.map(w => w.id)) && uniq(r.words.map(w => fold(w.de))) && !r.words.some(a => r.words.some(b => a !== b && clash(a.id, b.id)))); }
+    ok(rb, 'Word match: 60 random builds → 3 rounds × 6 valid pairs, no clashes');
+    note(`words ${WORDS.length} (` + GROUPS.map(g => g.id + ' ' + WORDS.filter(w => w.g === g.id).length).join(' · ') + ')');
+
+    /* ---- normalisation (typed answers) ---- */
+    ok(fold('You’ve  got a point.') === fold("you've got a point"), 'norm: curly apostrophe, double space, final stop');
+    ok(fold('  Head   Coach! ') === 'head coach', 'norm: case, spaces, final punctuation');
+    ok(fold('RÉSUMÉ') === fold('resume'), 'norm: accents');
+    ok(fold('counter–protester') === fold('counter-protester'), 'norm: dashes');
+
+    /* ---- station 2 items ---- */
+    ok(WTW.length >= 10, 'WTW ≥ 10 items');
+    ok(uniq(WTW.map(i => fold(i.a))), 'WTW answers unique');
+    ok(uniq(WTW.map(i => i.ex)), 'WTW explanations unique');
+    WTW.forEach(it => {
+      ok(it.s.split('___').length === 2, 'WTW one gap: ' + it.a);
+      ok(!!wordById(it.w), 'WTW word in word list: ' + it.a);
+      ok(isRight(it.a, it) && isRight(variant(it.a), it), 'WTW accepts answer + normalised variant: ' + it.a);
+      ok(!isRight('xyz', it) && !isRight(it.a.slice(0, -2), it), 'WTW rejects wrong answer: ' + it.a);
+      ok(WTW.every(o => o === it || !isRight(o.a, it)), 'WTW no other answer accepted: ' + it.a);
+    });
+    ok(isRight('resume', WTW.find(i => i.w === 'resume')) && isRight('the tryouts', WTW.find(i => i.w === 'tryouts')) && isRight('cctv', WTW.find(i => i.w === 'cctv')), 'WTW: résumé/resume, optional article, case');
+
+    /* ---- station 3 story ---- */
+    let gapsAll = [];
+    STORY.forEach((p, i) => { const s = parseStory(p);
+      ok(s.ans.length >= 5, `story part ${i+1}: ≥ 5 gaps`);
+      ok(s.ans.every(a => s.bank.includes(a)), `story part ${i+1}: every gap answer is in the word bank`);
+      ok(uniq(s.bank), `story part ${i+1}: word bank has no duplicates`);
+      ok(p.x.length >= 1 && p.x.every(x => !s.ans.includes(x)), `story part ${i+1}: extra words are not answers`);
+      ok(!/[{}]/.test(s.segs.filter((x,k) => k%2 === 0).join('')), `story part ${i+1}: no stray braces`);
+      gapsAll = gapsAll.concat(s.ans); });
+    ok(gapsAll.length >= 10 && gapsAll.length === STORY_GAPS, 'story ≥ 10 gaps (' + gapsAll.length + ')');
+    note(`story ${STORY.length} parts / ${STORY_GAPS} gaps`);
+
+    /* ---- station 4 ---- */
+    ok(WHO.length >= 10, 'Who says it ≥ 10 items');
+    ok(WHO.every(w => SPEAKERS.filter(s => s.id === w.s).length === 1 && w.why), 'Who: each item has exactly one valid speaker + reason');
+    ok(SPEAKERS.every(s => WHO.some(w => w.s === s.id)), 'Who: every speaker is used');
+    ok(uniq(WHO.map(w => fold(w.t))), 'Who: statements unique');
+
+    /* ---- station 5 ---- */
+    ok(SORT.length >= 12 && BINS.every(b => SORT.filter(s => s.b === b.id).length >= 4), 'Sort: ≥ 12 phrases, ≥ 4 per group');
+    ok(SORT.every(s => BINS.some(b => b.id === s.b)), 'Sort: valid groups');
+    ok(uniq(SORT.map(s => fold(s.t))), 'Sort: phrases unique');
+    ok(REACT.length >= 8, 'Reactions ≥ 8');
+    REACT.forEach((r, i) => { ok(r.o.filter(o => o.k === 'ok').length === 1, `reaction ${i+1}: exactly one good option`);
+      ok(r.o.length === 3 && uniq(r.o.map(o => fold(o.t))) && r.o.every(o => RFB[o.k]), `reaction ${i+1}: 3 unique options with valid types`); });
+    ok(uniq(REACT.map(r => fold(r.s))), 'Reactions: statements unique');
+
+    /* ---- no duplicates across stations ---- */
+    const allSent = [].concat(WTW.map(i => i.s), WHO.map(i => i.t), SORT.map(i => i.t), REACT.map(i => i.s), ...REACT.map(r => r.o.map(o => o.t))).map(fold);
+    ok(uniq(allSent), 'no duplicate sentences across stations');
+
+    /* ---- no book text (public link) ---- */
+    const blob = fold(JSON.stringify({WORDS, WTW, STORY, WHO, SORT, REACT, CLUBS, STARTERS, USEFUL}));
+    ['School is the center of our universe','A boy that I like says it’s cool','I would never join a club that Carl goes to','would never let me hear the end of it',
+     'stretch your body after sitting in class all day','practice is pretty hard','the club which will look best on our résumés','Colleges love to see that we have shown social awareness',
+     'We could be at the center of all the important school events','I’m not a bad photographer','The room that they meet in is just behind the cafeteria','the dream team is on its way',
+     'cheerleading team, which is the best in our area','Show us your best moves and smiles','made regular visits to a nursing home','who were very grateful to have a change',
+     'we depend on your talents','always needs some great photos','discussing all kinds of things with your friends','which people want to talk about the most',
+     'Tournament, which will be held in June','Everyone does something at lunchtime or after school','For sports, many kids go to local clubs','lists all the clubs and gives statements']
+      .forEach(b => ok(!blob.includes(fold(b)), 'no book text: “' + b + '”'));
+
+    /* ---- router ---- */
+    const h1 = parseHash('#station=5&part=2'), h2 = parseHash('#station=3'), h3 = parseHash('#final'), h4 = parseHash('');
+    ok(h1.name === 'station' && h1.id === 5 && h1.part === 2 && h2.id === 3 && h3.name === 'final' && h4.name === 'home', 'hash routes parse');
+
+    /* ---- play-through: station 1 ---- */
+    async function playMatch(wrong){
+      openStation(1);
+      for(let r = 0; r < 3; r++){
+        if(wrong && r === 0){ const e = $$('.mc.en'); click(e[0]); click($(`.mc.de[data-id="${e[1].dataset.id}"]`)); await flush(); }
+        const ens = $$('.mc.en');
+        if(r === 0){ click(ens[0]); click($(`.mc.de[data-id="${ens[0].dataset.id}"]`)); const d0 = run.done; click(ens[0]); click($(`.mc.de[data-id="${ens[0].dataset.id}"]`)); ok(run.done === d0, 'S1: tapping a finished pair again is ignored'); }
+        for(const e of ens){ if(e.classList.contains('done')) continue; click(e); click($(`.mc.de[data-id="${e.dataset.id}"]`)); }
+        await flush();
+      }
+      await flush();
+      return run;
+    }
+    let r = await playMatch(false);
+    ok($('.result') && r.pts === 18 && P.st[1].done && P.st[1].stars === 3, 'S1 correct play: 18/18, 3 stars, sticker (got ' + r.pts + ')');
+    r = await playMatch(true);
+    ok($('.result') && r.pts === 17 && P.st[1].best === 18, 'S1 with one mistake: 17/18, best stays 18 (got ' + r.pts + ')');
+
+    /* ---- station 2 ---- */
+    async function playWtw(wrong){
+      openStation(2);
+      let g = 0;
+      while(!$('.result') && g++ < 40){
+        const cur = run.q[run.pos], it = cur.it;
+        if(wrong && run.pos === 0){ type($('#win'), 'xyz'); click($('#wchk')); click($('#wchk')); ok(run.tries === 1 && !run.locked, 'S2: double tap on a wrong answer costs only one try'); type($('#win'), 'abc'); click($('#wchk')); ok(run.q.length === WTW.length + 1, 'S2: wrong item is queued again'); click($('#nx')); await flush(); continue; }
+        if(wrong && run.pos === 1){ click($('#whelp')); Array.from(it.a).forEach(ch => click(ch === ' ' ? $('#tiles [data-sp]') : $$('#tiles .tile[data-ch]').find(t => t.dataset.ch === ch && !t.classList.contains('used')))); ok(fold($('#win').value) === fold(it.a), 'S2: letter tiles type the word'); click($('#wchk')); await flush(); continue; }
+        type($('#win'), cur.rep ? it.a : variant(it.a));
+        const before = run.pts; click($('#wchk')); click($('#wchk'));
+        if(!cur.rep && run.pos === 2) ok(run.pts - before === 2, 'S2: double tap on Check counts once');
+        await flush();
+      }
+      return run;
+    }
+    r = await playWtw(false);
+    ok($('.result') && r.pts === WTW.length*2, `S2 correct play (normalised input): ${WTW.length*2}/${WTW.length*2} (got ${r.pts})`);
+    r = await playWtw(true);
+    ok($('.result') && r.pts === (WTW.length-2)*2 + 1 && r.q.length === WTW.length + 1, 'S2 with mistakes/help: ' + ((WTW.length-2)*2+1) + ' points, item repeated (got ' + r.pts + ')');
+
+    /* ---- station 3 ---- */
+    const tapChip = w => click($$('#bank .chip').find(c => c.dataset.w === w && !c.classList.contains('used')));
+    async function playStory(wrong){
+      openStation(3);
+      for(let k = 0; k < STORY.length; k++){
+        const p = run.parts[run.part];
+        if(wrong && k === 0){
+          tapChip(p.ans[1]); tapChip(p.ans[0]); p.ans.slice(2).forEach(tapChip); click($('#schk')); await flush();
+          ok(p.fill[0] == null && p.fill[1] == null && p.ok[2], 'S3: wrong words jump back, right ones stay');
+          tapChip(p.ans[0]); tapChip(p.ans[1]); click($('#schk')); await flush();
+        } else { p.ans.forEach(tapChip); click($('#schk')); await flush(); }
+        ok(p.ok.every(Boolean), `S3 part ${k+1} solved`);
+        click($('#nx')); await flush();
+      }
+      return run;
+    }
+    r = await playStory(false);
+    ok($('.result') && r.pts === STORY_GAPS, `S3 correct play: ${STORY_GAPS}/${STORY_GAPS} (got ${r.pts})`);
+    r = await playStory(true);
+    ok($('.result') && r.pts === STORY_GAPS - 2, `S3 with two wrong gaps: ${STORY_GAPS-2} (got ${r.pts})`);
+
+    /* ---- station 4 ---- */
+    async function playWho(wrong){
+      openStation(4);
+      let g = 0;
+      while(!$('.result') && g++ < 40){
+        const cur = run.q[run.pos], it = cur.it;
+        if(wrong && run.pos === 0 && !cur.rep){ click($(`.sp:not([data-s="${it.s}"])`)); click($('#nx')); await flush(); continue; }
+        const b = $(`.sp[data-s="${it.s}"]`), pos = run.pos, pts = run.pts;
+        click(b); click(b);
+        await flush();
+        if(pos === 1) ok(run.pts === pts + 1 && run.pos === pos + 1, 'S4: double tap counts once, moves on once');
+      }
+      return run;
+    }
+    r = await playWho(false);
+    ok($('.result') && r.pts === WHO.length, `S4 correct play: ${WHO.length}/${WHO.length} (got ${r.pts})`);
+    r = await playWho(true);
+    ok($('.result') && r.pts === WHO.length - 1 && r.q.length === WHO.length + 1, `S4 with one mistake: ${WHO.length-1}, item repeated (got ${r.pts})`);
+
+    /* ---- station 5 ---- */
+    async function playDebate(wrong){
+      openStation(5);
+      let g = 0;
+      while(run.phase === 1 && g++ < 60){
+        const cur = run.q[run.pos], it = cur.it;
+        if(wrong && run.pos === 0 && !cur.rep){ click($(`.bin:not([data-b="${it.b}"])`)); click($('#nx')); await flush(); continue; }
+        click($(`.bin[data-b="${it.b}"]`)); await flush();
+      }
+      ok(!!$('#rgo') && BINS.every(b => run.bins[b.id].length === SORT.filter(s => s.b === b.id).length), 'S5: all phrases sorted into the right bins');
+      click($('#rgo')); await flush();
+      g = 0;
+      while(!$('.result') && g++ < 40){
+        const cur = run.q[run.pos];
+        if(wrong && run.pos === 0 && !cur.rep){ click($('.opt:not([data-k="ok"])')); click($('#nx')); await flush(); continue; }
+        click($('.opt[data-k="ok"]')); await flush();
+      }
+      return run;
+    }
+    r = await playDebate(false);
+    ok($('.result') && r.pts === MAX[5], `S5 correct play: ${MAX[5]}/${MAX[5]} (got ${r.pts})`);
+    r = await playDebate(true);
+    ok($('.result') && r.pts === MAX[5] - 2, `S5 with two mistakes: ${MAX[5]-2} (got ${r.pts})`);
+
+    /* ---- station 6 ---- */
+    openStation(6);
+    click($('.club[data-c="yb"]'));
+    ok($('#ctext').value.startsWith('I would join the Yearbook Club because'), 'S6: choosing a club starts the text');
+    type($('#ctext'), 'I like photos.');
+    run.caret = $('#ctext').value.length;
+    click($('.tab[data-tab="st"]')); click($('.sc[data-ins="What’s more, "]'));
+    ok($('#ctext').value === 'I like photos. What’s more, ', 'S6: sentence starter inserted at the cursor');
+    ok($('#cdone').disabled, 'S6: Done disabled until the checklist is ticked');
+    $$('.ck').forEach(click);
+    ok(!$('#cdone').disabled, 'S6: Done enabled after self-check (no auto grading)');
+    type($('#cname'), 'Test Student');
+    const ct = clubCopyText();
+    ok(ct.includes('Name: Test Student') && ct.includes('I like photos. What’s more,'), 'S6: copy text has name and text');
+    click($('#cdone')); await flush();
+    ok($('.result') && P.st[6].done, 'S6: finishing gives the sticker');
+    openStation(6);
+    ok($('#ctext').value.startsWith('I like photos.') && $$('.ck.on').length === CHECKS.length, 'S6: text and checklist are saved');
+
+    /* ---- final, home, storage ---- */
+    showFinal();
+    ok($$('.final .stk.on').length === 6 && $('#ftotal').textContent === String(totalPts()) && totalPts() === TOTAL_MAX - 0, 'final screen: 6 stickers, total ' + totalPts() + '/' + TOTAL_MAX);
+    showHome();
+    ok($$('.locker .stk.on').length === 6 && $$('.stn.done').length === 6, 'home: 6 stickers and 6 finished stations');
+    const saved = JSON.parse(mem.progress);
+    ok(saved.st['3'].best === STORY_GAPS && saved.st['2'].best === WTW.length*2, 'progress saved (ogwords:progress)');
+    P = loadP(); ok(totalPts() === TOTAL_MAX, 'progress reloads after a page reload');
+    doReset(); ok(!mem.progress && !mem.club && totalPts() === 0, 'reset clears progress and text');
+    note(`items: S1 18 pairs · S2 ${WTW.length} · S3 ${STORY_GAPS} gaps · S4 ${WHO.length} · S5 ${SORT.length}+${REACT.length} · S6 checklist ${CHECKS.length} · max ${TOTAL_MAX} points`);
+  }catch(e){
+    fails++; out.push('✗ exception: ' + e.message + ' ' + String(e.stack || '').split('\n').slice(0, 3).join(' | '));
+  }
+  showHome();
+  const pre = document.createElement('pre'); pre.id = 'selftest-report';
+  pre.textContent = (fails ? `SELFTEST FAIL · ${fails} of ${n} checks failed` : `SELFTEST PASS · ${n} checks`) + '\n' + sec.join('\n') + (out.length ? '\n' + out.join('\n') : '');
+  document.body.appendChild(pre);
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+(function init(){
+  if(/^#selftest/.test(location.hash)){ selftest(); return; }
+  const dm = /(?:^#|&)demo=([a-z]+)/.exec(location.hash);
+  if(dm) mem = {};
+  P = loadP();
+  SOUND = store.get('sound') !== 'off';
+  $('#sndBtn').textContent = SOUND ? '🔊' : '🔇';
+  if(dm) DEMO = true;
+  route();
+  if(dm) demo(dm[1]);
+})();
+</script>
+</body>
+</html>
